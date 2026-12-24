@@ -1,0 +1,627 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Strong Repulsion Separates Heavy and Light Particles in the Falicov--Kimball Model at Low Positive Temperature},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\s}{\mathsf{s}}
+\newcommand{\sfE}{\mathsf{E}}
+\newcommand{\sfH}{\mathsf{H}}
+\newcommand{\sfN}{\mathsf{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lnorm}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Pay}{Pay}
+\title[Phase separation in the Falicov--Kimball model at low temperature]{Strong Repulsion Separates Heavy and Light Particles in the Falicov--Kimball Model at Low Positive Temperature}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82B26, 81V74}
+\keywords{Falicov--Kimball model, segregation, phase separation, first-order phase transition, positive temperature, strong repulsion, lattice fermions, Shearer's inequality, contours}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25604180}{December 24, 2026, 15:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JFQRT.MKDPW}{mathpreprints.org/JFQRT.MKDPW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In the Falicov--Kimball model light electrons hop on the lattice $\Z^d$ and are repelled by heavy particles that do not move. For a large repulsion and zero temperature Freericks, Lieb and Ueltschi proved in 2002 that the two kinds of particles segregate: the heavy particles gather in one region and leave the rest of the lattice to the electrons. Here we prove that this phase separation persists at positive temperature in all dimensions $d\ge2$. For a large repulsion and at low temperature the density of the heavy particles, as a function of their chemical potential, jumps from nearly zero to nearly one. So the model has a phase transition of first order. If the densities $\rho_{\rm e},\rho_{\rm h}>0$ of the two kinds of particles are given, with $\rho_{\rm e}+\rho_{\rm h}<1$, then for a large repulsion and at low temperature every equilibrium state with these densities that is invariant under translations is a mixture of two equilibrium states, one with a density of the heavy particles close to one and nearly no electrons, and one with nearly no heavy particles. We also prove a statement that Freericks, Lieb and Ueltschi expected: at a fixed density of the heavy particles two sites at any distance are, with a probability close to one, both occupied by heavy particles or both empty. A gas of free electrons with such a density has no gap, and our proof uses no cluster expansion. We use the variational principle, two restricted free energies, and the inequality of Shearer for the entropy of the heavy particles. We also give a short proof of the lower bound for the energy of the electrons in a domain, with a term proportional to the boundary.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JFQRT.MKDPW}{mathpreprints.org/JFQRT.MKDPW} and \href{https://github.com/david44hello/paper_falicov-kimball-model-segregation-at-low-positive-temperature/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 15:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25604180}{doi:10.5281/zenodo.25604180} (latest \href{https://doi.org/10.5281/zenodo.25604179}{25604179}) \textperiodcentered{} \href{https://github.com/david44hello/paper_falicov-kimball-model-segregation-at-low-positive-temperature/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{f:sec:intro}
+\subsection{The model}
+Let $d\ge2$, let $\Lambda=(\Z/L\Z)^d$ and $N=L^d$. A site is occupied by at most one heavy particle. Let $W\subset\Lambda$ be the set of the sites with a heavy particle, and $\Omega=\Lambda\setminus W$. The light electrons have no spin. Their creation and annihilation operators are $c_x^*$ and $c_x$, $n_x=c_x^*c_x$ and $N_{\rm e}=\sum_xn_x$. Let
+\begin{equation}\label{f:eq:H}
+ H(W)=-\sum_{\langle x,y\rangle}\big(c_x^*c_y+c_y^*c_x\big)+U\sum_{x\in W}n_x ,\qquad0<U\le\infty .
+\end{equation}
+For $U=\infty$ the electrons are not allowed on $W$. For a temperature $T>0$ and two chemical potentials $\mu$ of the electrons and $\mu_{\rm h}$ of the heavy particles let
+\begin{equation}\label{f:eq:P}
+ \mathsf P_L=\frac TN\log\sum_{W\subset\Lambda}e^{\mu_{\rm h}\abs W/T}\,\Tr e^{-(H(W)-\mu N_{\rm e})/T},\qquad\mathsf P(T,\mu,\mu_{\rm h})=\lim_{L\to\infty}\mathsf P_L .
+\end{equation}
+The pressure $\mathsf P$ is a convex function of $(\mu,\mu_{\rm h})$. Where it is differentiable, its derivatives are the densities of the two kinds of particles. The electrons without heavy particles are a free gas with the energies $\epsilon(k)=-2\sum_{j=1}^d\cos k_j$, $k\in[-\pi,\pi]^d$. At $T=0$ it has the density and the pressure
+\[
+ n(\mu)=\int_{\epsilon(k)<\mu}\frac{\dd k}{(2\pi)^d},\qquad p_0(\mu)=\int\big(\epsilon(k)-\mu\big)_-\frac{\dd k}{(2\pi)^d}.
+\]
+We consider $-2d<\mu<2d$, so $0<n(\mu)<1$.
+
+\subsection{Results}
+\begin{theorem}[First-order transition]\label{f:thm:main}
+Let $d\ge2$, and let $\mathsf K$ be a compact subset of $(-2d,2d)$. There is $U_0<\infty$, which depends only on $d$ and $\mathsf K$, and for every $0<\nu\le\frac14$ there is $T_0>0$, which depends only on $d$, $\mathsf K$ and $\nu$, such that the following holds for all $\mu\in\mathsf K$, $U_0\le U\le\infty$ and $0<T\le T_0$. There is a number $\mu_{\rm h}^*=\mu_{\rm h}^*(T,\mu,U)$ with $\abs{\mu_{\rm h}^*-p_0(\mu)}\le\nu$ at which $\mathsf P$ is not differentiable as a function of $\mu_{\rm h}$. The density of the heavy particles is at most $\nu$ for $\mu_{\rm h}<\mu_{\rm h}^*$ and at least $1-\nu$ for $\mu_{\rm h}>\mu_{\rm h}^*$. At $\mu_{\rm h}=\mu_{\rm h}^*$ there are at least two equilibrium states of the infinite system that are invariant under translations:
+\begin{itemize}[leftmargin=1.6em]
+\item one with a density of the heavy particles of at most $\nu$ and a density of the electrons in $[n(\mu)-\nu,n(\mu)+\nu]$,
+\item one with a density of the heavy particles of at least $1-\nu$ and a density of the electrons of at most $\nu$.
+\end{itemize}
+\end{theorem}
+\emph{Since $U_0$ does not depend on $\nu$, the two phases become pure if $T\to0$ at a fixed $U\ge U_0$.}
+
+Let $\mathsf f(\rho_{\rm e},\rho_{\rm h})=\sup_{\mu,\mu_{\rm h}}\big(\mu\rho_{\rm e}+\mu_{\rm h}\rho_{\rm h}-\mathsf P\big)$ be the free energy per site at the densities $\rho_{\rm e}$ and $\rho_{\rm h}$ of the electrons and of the heavy particles.
+\begin{corollary}[Segregation]\label{f:cor:segregation}
+Let $\mathsf D$ be a compact subset of $\{(\rho_{\rm e},\rho_{\rm h}):\rho_{\rm e}>0,\ \rho_{\rm h}>0,\ \rho_{\rm e}+\rho_{\rm h}<1\}$. There is $U_0$, which depends only on $d$ and $\mathsf D$, and for every $0<\nu\le\frac14$ there is $T_0>0$, which depends only on $d$, $\mathsf D$ and $\nu$, such that for $U_0\le U\le\infty$, $0<T\le T_0$ and every $(\rho_{\rm e},\rho_{\rm h})\in\mathsf D$ the function $\mathsf f$ is affine on a segment that contains $(\rho_{\rm e},\rho_{\rm h})$, and whose two ends have distances of at most $\nu$ from the points $\big(\frac{\rho_{\rm e}}{1-\rho_{\rm h}},0\big)$ and $(0,1)$.
+\end{corollary}
+So at these densities there is an equilibrium state that is a mixture of two equilibrium states, one with a density of the heavy particles close to one and nearly no electrons, and one with nearly no heavy particles and a density of the electrons close to $\rho_{\rm e}/(1-\rho_{\rm h})$. For $U=\infty$ all densities with $\rho_{\rm e}+\rho_{\rm h}\le1$ are possible, and $\mathsf D$ is any compact set in the interior.
+
+\emph{The next theorem says that every equilibrium state at these densities that is invariant under translations is such a mixture.} Let $w_x\in\{0,1\}$ be the number of the heavy particles at the site $x$. Let $\langle\cdot\rangle_L$ be the mean value in the equilibrium state on the torus $\Lambda$ with exactly $[n_{\rm h}N]$ heavy particles and with the chemical potential $\mu$ of the electrons, so the probability of a set $W$ with $\abs W=[n_{\rm h}N]$ is proportional to $\Tr e^{-(H(W)-\mu N_{\rm e})/T}$. Let $\delta_{w_x,w_y}$ be $1$ if $w_x=w_y$, and $0$ otherwise.
+\begin{theorem}[Invariant equilibrium states, and two sites]\label{f:thm:pairs}
+Let $d$, $\mathsf K$, $U_0$ and $\nu$ be as in Theorem~\ref{f:thm:main}. There is $T_0>0$, which depends only on $d$, $\mathsf K$ and $\nu$, such that for all $\mu\in\mathsf K$, $U_0\le U\le\infty$ and $0<T\le T_0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Let $\omega$ be an equilibrium state of the infinite system at $\mu_{\rm h}=\mu_{\rm h}^*$ that is invariant under translations. Then $\omega(w_x\ne w_y)\le\nu$ for all $x,y\in\Z^d$. If $\omega$ is ergodic, its density of the heavy particles is at most $\nu$ or at least $1-\nu$.
+\item If $\nu\le n_{\rm h}\le1-\nu$, then $\liminf_{L\to\infty}\langle\delta_{w_x,w_y}\rangle_L\ge1-\nu$ for all $x,y\in\Z^d$.
+\end{enumerate}
+\end{theorem}
+Every equilibrium state that is invariant under translations is a mixture of ergodic ones. So by (a) every such state with densities in $\mathsf D$ is a mixture of two equilibrium states as in Corollary~\ref{f:cor:segregation}. Since $T_0$ does not depend on $x$ and $y$, and $U_0$ does not depend on $\nu$, (b) gives for all $\mu\in(-2d,2d)$, $U\ge U_0(d,\mu)$ and $0<n_{\rm h}<1$
+\begin{equation}\label{f:eq:FLU}
+ \lim_{T\to0}\ \liminf_{\abs{x-y}\to\infty}\ \liminf_{L\to\infty}\ \langle\delta_{w_x,w_y}\rangle_L=1 .
+\end{equation}
+Freericks, Lieb and Ueltschi wrote that they expect this, with ordinary limits in place of the two lower limits, and are unable to prove it \cite[Section 1.3]{FLU}. (We do not show that the inner limits exist.) They proved it for the case that the limit $T\to0$ is taken before the limit $\abs{x-y}\to\infty$. (We use the torus. For boxes with free boundary conditions our proof gives the same for the mean over all pairs of sites with a given difference.)
+
+\subsection{What the results do not say}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item We do not compute $U_0$ and $T_0$, and they are not uniform for $\mu$ near the ends of the band. At $\rho_{\rm e}+\rho_{\rm h}=1$ and finite $U$ one expects other phases, and we say nothing about them. (For finite $U$ the symmetry between particles and holes maps the densities to $1-\rho_{\rm e}$ and $1-\rho_{\rm h}$. So the results hold in the same form for $\rho_{\rm e}+\rho_{\rm h}>1$.)
+\item We do not prove that there is only one ergodic equilibrium state of each of the two kinds in Theorem~\ref{f:thm:pairs}(a), and we say nothing about equilibrium states that are not invariant under translations, for example states with an interface.
+\item We do not describe the form of the region of the heavy particles at given densities in a finite volume.
+\item For $d=1$ one expects no transition at positive temperature.
+\item The heavy particles do not move. If they have a small hopping amplitude, segregation was proved for the ground states in \cite{Ueltschi}. We do not treat this model at positive temperature.
+\end{enumerate}
+
+\subsection{Idea of the proof, and related work}
+\emph{The problem.} For a fixed set $W$ the electrons are free, and after the sum over their states the heavy particles are a classical lattice gas with the energy $\Phi(W)$. For $U=\infty$ this is the free energy of free electrons in the domain $\Omega$, and Freericks, Lieb and Ueltschi \cite{FLU,FLU2} proved $\Phi(W)\ge-p\abs\Omega+c\,\abs{\partial\Omega}$, with the pressure $p$ of the free gas. (For finite $U$ there is one more term, proportional to $\abs W$.) So a boundary costs energy. This suggests the argument of Peierls. But at positive temperature there are small clusters of heavy particles in the gas of the electrons, with a positive density, and they interact through the electrons over distances of the order $1/T$, since the gas has no gap. So $\Phi$ is not a sum of small local terms, and the known methods for transitions without a symmetry, the theory of Pirogov and Sinai \cite{PS,Zahradnik} and its extensions to quantum models \cite{BKU,DFF}, cannot be used directly. In \cite[Section 7]{FLU} a first-order transition at low temperature for $d\ge2$ is stated as a conjecture, and in Section 1.3 there it is said that a rigorous treatment is beyond reach at present.
+
+\emph{The proof.} We follow \cite{R}, where a similar question is treated for the Hubbard model. We do not try to compute the small clusters. We minimize the free energy under the condition that the density of the heavy particles is at most $3b$, or at least $1-3b$, for a small $b$ (more precisely, with a penalty). There is a $\mu_{\rm h}$ at which both minima are equal to the same number $\varphi$, and we show that $-\mathsf P=\varphi$ there. For this we need a lower bound for the free energy of any state in a region of any shape that has mainly electrons, by $\varphi$ times its volume, up to a small price for its boundary. We prove it by joining the state with the minimizer outside of the region. \emph{This is simple here, since for a given $W$ we need only quasi-free states of the electrons, and they are given by their one-particle density matrices.} If $\Gamma_1$ and $\Gamma_2$ are two of them, $\gamma$ is the one of the free gas, and $\phi^2+\psi^2+\phi'^2=1$, then
+\[
+ \phi\,\Gamma_1\phi+\psi\,\gamma\,\psi+\phi'\,\Gamma_2\phi'
+\]
+is a one-particle density matrix, its entropy is at least the sum of the parts, and it costs at most $C/w$ for a unit of area, if the functions vary on the scale $w$. For the entropy of the heavy particles we use the inequality of Shearer. The regions are found with labels on many scales $\ell_1<\ell_2<\dots<\ell_k$, and the contours between them have a price that is larger than the entropy of their positions. For Theorem~\ref{f:thm:pairs} we use the same bound once more: in every state with the smallest free energy per site the price of all contours is so small that nearly all blocks of the largest side $\ell_k$ have a density of the heavy particles of at most $2b$ or at least $1-2b$.
+
+\emph{Related work.} The model was introduced in \cite{FK}. For the symmetric case, where the densities are $\frac12$, Kennedy and Lieb \cite{KL} proved long-range order of the heavy particles at low temperature for $d\ge2$. Segregation was conjectured in \cite{FF}. For the ground states it was proved for $d=1$ in \cite{Lemberger}, for $d=\infty$ in \cite{FGM}, and for all dimensions in \cite{FLU,FLU2}. At positive temperature \cite{FLU} contains upper and lower bounds for the free energy of the electrons with given heavy particles, and bounds for the full free energy in terms of an Ising model. See \cite{Ueltschi} for heavy particles with a small hopping amplitude, and \cite{GU} for a review. Upper and lower bounds for the energy of electrons in a domain with a boundary term are the main tool in \cite{FLU}, see also \cite{Goldbaum} for the constant. Our Lemma~\ref{f:lem:surface} gives a short proof of the lower bound, which was proved in \cite{FLU} for all densities. It has a constant that we do not compute, and it allows a cut-off function without an error term. It uses the Hilbert--Schmidt norm of products $\Pi D\Pi'$ with two spectral projections of the hopping operator, for all pairs of energies on the two sides of the chemical potential. Such norms are well known for one projection from the entanglement entropy of free fermions \cite{GioevKlich}, and the splitting into energies above and below the chemical potential is used in \cite{FLLS} for the energy of a hole in a Fermi sea.
+
+\medskip
+\noindent\textbf{Notation.} $C,c>0$ are constants that depend only on $d$ and $\mathsf K$, and may change from line to line. In Sections~\ref{f:sec:electrons} to \ref{f:sec:end} we assume $\mu\in\mathsf K$, if nothing else is said. $\abs A$ and $\#A$ denote the number of the elements of a set. $\langle x,y\rangle$ is a bond, that is, an unordered pair of neighbors. $o(1)$ is a number that goes to zero as $L\to\infty$ if all other parameters are fixed.
+
+\section{Electrons with given heavy particles}\label{f:sec:electrons}
+\subsection{One-particle density matrices}
+Let $h$ be the operator $(hu)(x)=-\sum_{y\sim x}u(y)$ on $\ell^2(\Lambda)$ or $\ell^2(\Z^d)$. A one-particle density matrix is an operator $0\le\Gamma\le1$ on $\ell^2(\Lambda)$. For $U=\infty$ we require $\Gamma\one_W=0$ and set $U\one_W\Gamma=0$. Let $\s(u)=-u\log u-(1-u)\log(1-u)$. Since $H(W)$ is quadratic in the operators $c_x$,
+\begin{equation}\label{f:eq:var}
+ -T\log\Tr e^{-(H(W)-\mu N_{\rm e})/T}=\min_\Gamma\big[\Tr(h+U\one_W-\mu)\Gamma-T\,\Tr\s(\Gamma)\big] .
+\end{equation}
+The function $\s$ is operator concave on $[0,1]$, $\s(0)=0$ and $0\le\s\le\log2$. So for every set $B$, by \cite[Corollary 2.3]{HP},
+\begin{equation}\label{f:eq:opconcave}
+ \one_B\,\s(\Gamma)\,\one_B\le\s(\one_B\Gamma\one_B),
+\end{equation}
+and by the trace inequality of Jensen \cite{HP}, for functions $\phi_i$ with $\sum\phi_i^2=1$ and density matrices $\Gamma_i$,
+\begin{equation}\label{f:eq:jensen}
+ 0\le\sum_i\phi_i\Gamma_i\phi_i\le1,\qquad\Tr\s\Big(\sum_i\phi_i\Gamma_i\phi_i\Big)\ge\sum_i\Tr\phi_i\,\s(\Gamma_i)\,\phi_i .
+\end{equation}
+We write $\abs{\nabla\phi}^2_1=\sum_{\langle x,y\rangle}(\phi(x)-\phi(y))^2$. From $\phi(x)\phi(y)=\frac12\phi(x)^2+\frac12\phi(y)^2-\frac12(\phi(x)-\phi(y))^2$ and $\abs{\Gamma(x,y)}\le1$ we get for $\sum\phi_i^2=1$
+\begin{equation}\label{f:eq:ims}
+ \Big|\Tr h\Gamma-\sum_i\Tr h\,\phi_i\Gamma\phi_i\Big|\le\sum_{\langle x,y\rangle}\abs{\Gamma(x,y)}\sum_i(\phi_i(x)-\phi_i(y))^2\le\sum_i\abs{\nabla\phi_i}_1^2 .
+\end{equation}
+
+\subsection{The energy of a boundary}
+\begin{lemma}[Surface energy]\label{f:lem:surface}
+Let $D:\Z^d\to[0,1]$ be a function with finite support, and let $G$ be an operator on $\ell^2(\Z^d)$ with $0\le G\le D$, where $D$ stands for the operator of multiplication. Then
+\[
+ \Tr(h-\mu)G+p_0(\mu)\sum_xD(x)\ \ge\ c_*\sum_{\langle x,y\rangle}\big(D(x)-D(y)\big)^2,
+\]
+where $c_*>0$ depends only on $d$ and $\mathsf K$.
+\end{lemma}
+\emph{For $D=\one_\Omega$ the right side is $c_*$ times the number of the bonds at the boundary of $\Omega$.}
+\begin{proof}
+Let $e=h-\mu=e_+-e_-$, and $e(k)=\epsilon(k)-\mu$. The diagonal elements of $e_-$ are $p_0(\mu)$. So the left side is
+\[
+ \Tr e_+G+\Tr e_-(D-G)=\int_0^\infty\big[\Tr\Pi_\lambda^+G+\Tr\Pi_\lambda^-(D-G)\big]\dd\lambda,\qquad\Pi^\pm_\lambda=\one(\pm e>\lambda).
+\]
+Since $0\le G\le1$ and $0\le D-G\le1$, we have $G^2\le G$ and $(D-G)^2\le D-G$. So for the Hilbert--Schmidt norm
+\begin{align*}
+ \lnorm{\Pi^+_\lambda D\Pi^-_\lambda}2^2&\le2\lnorm{\Pi_\lambda^+G}2^2+2\lnorm{(D-G)\Pi_\lambda^-}2^2\\
+ &\le2\Tr\Pi_\lambda^+G+2\Tr\Pi_\lambda^-(D-G) .
+\end{align*}
+Let $\hat D(q)=\sum_xD(x)e^{-iq\cdot x}$. The left side of the last formula is $(2\pi)^{-2d}\int\!\!\int\abs{\hat D(k'-k)}^2\one(e(k')>\lambda)\one(e(k)<-\lambda)\dd k\dd k'$. We integrate over $\lambda$ and get
+\[
+ \Tr(h-\mu)G+p_0\sum_xD(x)\ge\frac1{2(2\pi)^{2d}}\int\abs{\hat D(q)}^2\mathsf m(q)\dd q,\qquad\mathsf m(q)=\int\min\big(e_-(k),e_+(k+q)\big)\dd k .
+\]
+On the other hand $\sum_{\langle x,y\rangle}(D(x)-D(y))^2=(2\pi)^{-d}\int\abs{\hat D(q)}^2\sum_j\abs{e^{iq_j}-1}^2\dd q$. So it is enough to show $\mathsf m(q)\ge c\sum_j\abs{e^{iq_j}-1}^2$ for $q\in[-\pi,\pi]^d$ and $\mu\in\mathsf K$.
+
+\emph{Small $q$.} Let $0<\kappa<\pi$ with $-2d\cos\kappa=\mu$, and let $k_0$ have the components $\kappa$ or $-\kappa$ with the signs of the components of $q$. Then $\epsilon(k_0)=\mu$ and $\nabla\epsilon(k_0)\cdot q=2\sin\kappa\sum_j\abs{q_j}\ge2a\abs q$, $a=\sin\kappa\ge c$. \emph{So for every direction of $q$ there is such a point, and all constants are uniform for $\mu\in\mathsf K$.} In a ball around $k_0$ with a radius $r\ge c$ we have $\nabla\epsilon\cdot q\ge a\abs q$. So if $k$ lies in the ball of radius $\frac r2$, $\abs q\le\frac r2$ and $-\frac34a\abs q\le e(k)\le-\frac14a\abs q$, then $e(k+q)\ge\frac14a\abs q$. The set of these $k$ has a volume of at least $c\abs q$, because $\nabla\epsilon\ne0$ in the ball. So $\mathsf m(q)\ge c\abs q^2$ for $\abs q\le r_1$, with $r_1\ge c$.
+
+\emph{Other $q$.} $\mathsf m$ is a continuous function of $q$ and $\mu$. Assume $\mathsf m(q)=0$. Then $e(k+q)\le0$ for almost all $k$ in $S=\{\epsilon<\mu\}$. The set $\{\epsilon=\mu\}$ has the measure zero, so $S+q=S$ up to a set of measure zero. Hence $\int_Se^{ik_j}\dd k=e^{iq_j}\int_Se^{ik_j}\dd k$. But $\int_Se^{ik_j}\dd k=\int_S\cos k_j\dd k=-\frac1{2d}\int_S\epsilon(k)\dd k>0$, because $\epsilon$ has the mean zero, and $S$ is the set where it is smaller than $\mu$, and neither $S$ nor its complement has the measure zero. So $q=0$ modulo $2\pi$. By compactness $\mathsf m(q)\ge c$ for $\abs q\ge r_1$.
+\end{proof}
+\begin{lemma}[Finite repulsion, torus]\label{f:lem:lower}
+Let $16d\le U\le\infty$, $W\subset\Lambda$, $\Omega=\Lambda\setminus W$, $0\le\psi\le1$ a function on $\Lambda$, $D=\psi^2\one_\Omega$, and $0\le\Gamma\le1$. Then
+\begin{multline*}
+ \Tr(h+U\one_W-\mu)\psi\Gamma\psi\ge-p_0\sum_xD(x)+c_*\sum_{\langle x,y\rangle}\big(D(x)-D(y)\big)^2\\
+ -\frac{8d}U\sum_{\langle x,y\rangle:\,x\in\Omega,\,y\in W}\psi(x)^2+\frac U2\sum_{x\in W}\psi(x)^2\Gamma(x,x)-CL^{d-1} .
+\end{multline*}
+For $U=\infty$ the terms with $U$ are zero.
+\end{lemma}
+\begin{proof}
+Let $G=\psi\Gamma\psi$. For a bond with $x\in\Omega$, $y\in W$ we have
+\[
+ 2\abs{G(x,y)}\le2\psi(x)\psi(y)\Gamma(y,y)^{1/2}\le\frac{8d}U\,\psi(x)^2+\frac U{8d}\,\psi(y)^2\Gamma(y,y) ,
+\]
+and every $y$ has $2d$ bonds. Moreover $\Tr(h-\mu)\one_WG\one_W\ge-4d\sum_{x\in W}G(x,x)$. So
+\begin{multline*}
+ \Tr(h+U\one_W-\mu)G\ge\Tr(h-\mu)\one_\Omega G\one_\Omega\\
+ -\frac{8d}U\sum_{\langle x,y\rangle:\,x\in\Omega,\,y\in W}\psi(x)^2+\Big(U-4d-\frac U4\Big)\sum_{x\in W}G(x,x) ,
+\end{multline*}
+and the last bracket is at least $\frac U2$. If we now replace $\psi$ by zero at the sites $x$ with $x_j=0$ for some $j$, the number $\Tr(h-\mu)\one_\Omega G\one_\Omega$ and the two sums with $D$ change by at most $CL^{d-1}$. Then $\one_\Omega G\one_\Omega\le D$ can be regarded as an operator on $\ell^2(\Z^d)$, and Lemma~\ref{f:lem:surface} gives the claim.
+\end{proof}
+Let $p_L=\frac TN\sum_k\log\big(1+e^{-(\epsilon(k)-\mu)/T}\big)$, $k\in\frac{2\pi}L(\Z/L\Z)^d$, be the pressure of the free gas on $\Lambda$, and $\gamma=(1+e^{(h-\mu)/T})^{-1}$ its density matrix. We have $p_L\ge p_0-o(1)$ and $p_L\le p_0+T\log2+o(1)$, and
+\begin{equation}\label{f:eq:pdiag}
+ \big[(h-\mu)\gamma-T\,\s(\gamma)\big](x,x)=-p_L\qquad\text{for all }x\in\Lambda .
+\end{equation}
+\begin{lemma}[Free gas in a set]\label{f:lem:gas}
+For $B\subset\Lambda$ and a function $0\le\phi\le1$ let $\gamma_B=\one_B\gamma\one_B$. Then
+\[
+ \Tr(h-\mu)\phi\gamma_B\phi-T\,\Tr\phi\,\s(\gamma_B)\,\phi\le-p_L\sum_{x\in B}\phi(x)^2+\abs{\nabla\phi}_1^2+\sum_{x\in B,\,y\notin B,\,x\sim y}\phi(x)^2 .
+\]
+\end{lemma}
+\begin{proof}
+By the formula before \eqref{f:eq:ims} the first term is $\sum_{x\in B}\phi(x)^2[(h-\mu)\gamma](x,x)$ minus the sum of $\phi(x)^2h(x,y)\gamma(y,x)$ over the pairs $x\in B$, $y\notin B$, up to $\abs{\nabla\phi}^2_1$. For the second term we use \eqref{f:eq:opconcave}.
+\end{proof}
+
+\section{Two restricted free energies}\label{f:sec:two}
+\subsection{States}
+A \emph{state} $f$ consists of a law $\Prob$ for the set $W\subset\Lambda$ and of density matrices $\Gamma_W$ for all $W$. $\E$ is the mean value with respect to $\Prob$, $S(\Prob)=-\sum_W\Prob(W)\log\Prob(W)$, and for $Y\subset\Lambda$ let $\Prob_Y$ be the law of $W\cap Y$. Let
+\begin{equation}\label{f:eq:F}
+ \cF^{\mu_{\rm h}}(f)=\E\big[\Tr(h+U\one_W-\mu)\Gamma_W-T\,\Tr\s(\Gamma_W)-\mu_{\rm h}\abs W\big]-T\,S(\Prob),\qquad g(f)=\frac{\E\abs W}N .
+\end{equation}
+By \eqref{f:eq:var} and the variational principle for $\Prob$ the minimum of $\cF^{\mu_{\rm h}}$ is $-\mathsf P_LN$. A mixture of states $f_\omega$ is the state with the law $\E_\omega\Prob_\omega$ and with the conditional means of the density matrices for given $W$. Since $S$ and $\Tr\s$ are concave,
+\begin{equation}\label{f:eq:convex}
+ \cF^{\mu_{\rm h}}(\text{mixture})\le\E_\omega\cF^{\mu_{\rm h}}(f_\omega) .
+\end{equation}
+The entropy has the two properties
+\begin{equation}\label{f:eq:entropy}
+ S(\Prob)\le\sum_iS(\Prob_{Y_i})\ \text{ for a partition }\Lambda=\bigcup Y_i,\qquad\E_t\,S(\Prob_{Y+t})\ge\frac{\abs Y}N\,S(\Prob)\ \text{ for every }Y\subset\Lambda ,
+\end{equation}
+where $\E_t$ is the mean over all translations of the torus. The second one is the inequality of Shearer \cite{Shearer}, since every site belongs to $\abs Y$ of the sets $Y+t$. \emph{It holds for sets of any shape.}
+
+Let $\#\partial W$ be the number of the bonds between $W$ and $\Omega$. In Lemma~\ref{f:lem:lower} with $\psi=1$ the loss is $\frac{8d}U\,\#\partial W$, and the gain is $c_*\,\#\partial W$. So for $U\ge C$
+\begin{multline}\label{f:eq:apriori}
+ \cF^{\mu_{\rm h}}(f)\ge-p_0(1-g)N-\mu_{\rm h}gN+\tfrac12c_*\,\E\,\#\partial W\\
+ +\frac U2\,\E\sum_{x\in W}\Gamma_W(x,x)-(2T\log2)N-CL^{d-1} .
+\end{multline}
+
+\subsection{The point of coexistence}
+Let $0<b\le\frac1{16}$, let $s\ge1$ be a number (the side of cubes, chosen later), and
+\begin{equation}\label{f:eq:restricted}
+ \cF_{\rm e}^{\mu_{\rm h}}(f)=\cF^{\mu_{\rm h}}(f)+\frac Ns\,(g(f)-3b)_+,\qquad\cF_{\rm h}^{\mu_{\rm h}}(f)=\cF^{\mu_{\rm h}}(f)+\frac Ns\,(1-3b-g(f))_+ ,
+\end{equation}
+and let $\varphi_{\rm e}(\mu_{\rm h})$ and $\varphi_{\rm h}(\mu_{\rm h})$ be $\frac1N$ times the minima of these functionals.
+\begin{lemma}\label{f:lem:cross}
+Let $0<\eta\le\frac b{4s}$, $0<T\le\frac\eta8$, $U\ge C$ and $L\ge L_0$. There is $\mu_L$ with $\abs{\mu_L-p_0}\le\eta$ and $\varphi_{\rm e}(\mu_L)=\varphi_{\rm h}(\mu_L)$. Let $\varphi$ be this number. Then
+\begin{equation}\label{f:eq:phi}
+ -p_0-4\eta\le\varphi\le\min(-p_L,-\mu_L) .
+\end{equation}
+For states $\Phi_{\rm e}$, $\Phi_{\rm h}$ for which $\cF_{\rm e}^{\mu_L}$ and $\cF_{\rm h}^{\mu_L}$ are minimal we have
+\begin{equation}\label{f:eq:minimizers}
+ g(\Phi_{\rm e})\le4b+Cs\eta,\quad g(\Phi_{\rm h})\ge1-4b-Cs\eta,\quad\E\,\#\partial W\le C\eta N,\quad\E\sum_{x\in W}\Gamma_W(x,x)\le\frac{C\eta}UN .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $W=\emptyset$, $\Gamma=\gamma$ and for $W=\Lambda$, $\Gamma=0$ we get $\varphi_{\rm e}\le-p_L$ and $\varphi_{\rm h}\le-\mu_{\rm h}$ for all $\mu_{\rm h}$. Let $\mu_{\rm h}=p_0-\eta$. By \eqref{f:eq:apriori}
+\[
+ \frac1N\cF_{\rm h}^{\mu_{\rm h}}(f)\ge-p_0+\eta g+\frac1s(1-3b-g)_+-2T\log2-o(1) .
+\]
+If $g\ge\frac12$, the second term is at least $\frac\eta2$, and otherwise the third one is. So $\varphi_{\rm h}\ge-p_0+\frac\eta4>\varphi_{\rm e}$. Let $\mu_{\rm h}=p_0+\eta$. In the same way $\frac1N\cF_{\rm e}^{\mu_{\rm h}}(f)\ge-p_0-\eta g+\frac1s(g-3b)_+-2T\log2-o(1)\ge-p_0-\frac34\eta>-\mu_{\rm h}\ge\varphi_{\rm h}$. The functions $\varphi_{\rm e}$ and $\varphi_{\rm h}$ are minima of affine functions of $\mu_{\rm h}$, so they are concave and continuous, and there is $\mu_L$. The upper bound in \eqref{f:eq:phi} is clear, and the lower one follows from \eqref{f:eq:apriori}. For the minimizers $\cF^{\mu_L}+\text{penalty}=\varphi N\le-p_0N+o(N)$. With \eqref{f:eq:apriori} the penalty and the other two terms are at most $C\eta N$.
+\end{proof}
+\begin{proposition}\label{f:prop:main}
+There are $b_*>0$ and $U_0<\infty$, which depend only on $d$ and $\mathsf K$, and for every $0<b\le b_*$ there are $s$, $\eta$ and $T_0>0$, which depend only on $d$, $\mathsf K$ and $b$, such that $-\mathsf P_L(\mu_L)\ge\varphi-o(1)$ for $U_0\le U\le\infty$, $0<T\le T_0$ and a sequence of sides $L\to\infty$. Here $\eta$ can be chosen as small as we like, and then $T_0$ depends on it too.
+\end{proposition}
+\begin{lemma}[Densities]\label{f:lem:densities}
+There is $U_1<\infty$, which depends only on $d$ and $\mathsf K$, and for every $\nu'>0$ there is $T_1>0$, which depends only on $d$, $\mathsf K$ and $\nu'$, such that the following holds for $\mu\in\mathsf K$, all $\mu_{\rm h}$, $U_1\le U\le\infty$ and $0<T\le T_1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\max(p_0(\mu),\mu_{\rm h})\le\mathsf P(T,\mu,\mu_{\rm h})\le\max(p_0(\mu),\mu_{\rm h})+\nu'$.
+\item If $(r_{\rm e},r_{\rm h})$ is the slope of a supporting plane of $\mathsf P$ at $(\mu,\mu_{\rm h})$, then $\abs{r_{\rm e}-(1-r_{\rm h})\,n(\mu)}\le\nu'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We can replace $\mathsf K$ by a slightly larger set, so it is enough to consider $\mu$ in the interior of $\mathsf K$. The lower bound in (a) follows from $W=\emptyset$ and $W=\Lambda$, and the upper bound from \eqref{f:eq:apriori}.
+
+(b) At a point where $\mathsf P$ is differentiable, the densities of the equilibrium states $f$ on $\Lambda$ converge to the derivatives. Let $g=g(f)$. By (a) $\cF^{\mu_{\rm h}}(f)\le-\big((1-g)p_0+g\mu_{\rm h}\big)N+o(N)$. So by \eqref{f:eq:apriori}
+\begin{equation}\label{f:eq:few}
+ \E\,\#\partial W+\E\sum_{x\in W}\Gamma_W(x,x)\le(CT+o(1))N .
+\end{equation}
+\emph{This is the reason why $U_1$ does not depend on $\nu'$.} Let $G_W=\one_\Omega\Gamma_W\one_\Omega$. In the proof of Lemma~\ref{f:lem:lower} with $\psi=1$ we now use, in place of Lemma~\ref{f:lem:surface}, the identity at the beginning of its proof, on the torus. (Its error is $o(N)$, because the diagonal elements of $(h-\mu)_-$ on the torus converge to $p_0$.) This gives
+\begin{multline*}
+ \cF^{\mu_{\rm h}}(f)\ge-(1-g)p_0N-g\mu_{\rm h}N-\frac{8d}U\,\E\,\#\partial W-(2T\log2+o(1))N\\
+ +\E\big[\Tr(h-\mu)_+G_W+\Tr(h-\mu)_-(\one_\Omega-G_W)\big] .
+\end{multline*}
+So the last mean value is at most $(CT+o(1))N$. Let $\Pi^-=\one(h-\mu<0)$. For every $\lambda>0$ the part of the $k$ with $\abs{\epsilon(k)-\mu}\le\lambda$ is at most $\omega(\lambda)+o(1)$ with a function $\omega(\lambda)\to0$ for $\lambda\to0$ that depends only on $d$. So
+\[
+ \E\big[\Tr(1-\Pi^-)G_W+\Tr\Pi^-(\one_\Omega-G_W)\big]\le\Big(2\omega(\lambda)+\frac{CT}\lambda+o(1)\Big)N .
+\]
+The number of the electrons is $\Tr G_W+\sum_{x\in W}\Gamma_W(x,x)$, and $\Tr\Pi^-\one_\Omega=(n(\mu)+o(1))\abs\Omega$. So by \eqref{f:eq:few} its mean is $(1-g)n(\mu)N$ up to $\nu'N$ for large $L$, if $\lambda$ is small and then $T_1$ is small. This is (b) at the points where $\mathsf P$ is differentiable. For the other ones we use that the slopes of the supporting planes at a point are the convex hull of the limits of derivatives at points that converge to it \cite[Theorem 25.6]{Rockafellar}, that $\mu$ is in the interior of $\mathsf K$, that $n(\mu)$ is continuous, and that the condition in (b) defines a closed convex set.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{f:thm:main} from Proposition~\ref{f:prop:main}]
+Let $b\le\min(b_*,\frac\nu{16})$, and let $\eta$ be so small that $\eta\le\frac\nu2$ and that $g(\Phi_{\rm e})\le\frac\nu2$, $g(\Phi_{\rm h})\ge1-\frac\nu2$ in \eqref{f:eq:minimizers}. Here $s$ is the number in Proposition~\ref{f:prop:main}. For $i={\rm e},{\rm h}$ we have $\cF^{\mu_L}(\Phi_i)\le\varphi N\le(-\mathsf P_L(\mu_L)+o(1))N$. So for all $\mu'$ and $\mu_{\rm h}'$, with the density $\rho_i$ of the electrons in $\Phi_i$ and $g_i=g(\Phi_i)$,
+\[
+ \mathsf P_L(\mu',\mu_{\rm h}')\ge\mathsf P_L(\mu,\mu_L)+(\mu'-\mu)\rho_i+(\mu_{\rm h}'-\mu_L)g_i-o(1) .
+\]
+For a subsequence $\mu_L\to\mu_{\rm h}^*$, and $\rho_i$ and $g_i$ converge. So the limits of $(\rho_{\rm e},g_{\rm e})$ and $(\rho_{\rm h},g_{\rm h})$ are slopes of supporting planes of $\mathsf P$ at $(\mu,\mu_{\rm h}^*)$, with $g_{\rm e}\le\frac\nu2$ and $g_{\rm h}\ge1-\frac\nu2$. Since $\mathsf P$ is convex in $\mu_{\rm h}$, this gives the claims on the density of the heavy particles. The mean of $\Phi_i$ over all translations converges for a subsequence to a state of the infinite system, whose densities are the limits of $\rho_i$ and $g_i$. (The states of the infinite system are the states on the algebra that is generated by the numbers $w_x$ and the operators $c_x$, $x\in\Z^d$.) The entropy per site of a state that is invariant under translations is the infimum of the entropy in a box $B$, divided by $\abs B$, over all boxes. In $B$ the mean of $\Phi_i$ has at least the entropy $\frac{\abs B}NS(\Phi_i)$, where $S(\Phi_i)$ is the entropy of the heavy particles and the electrons together. This follows from the concavity of the entropy and again from the inequality of Shearer, which follows from the strong subadditivity \cite{ArakiMoriya}, see \cite[Lemma 2.1]{R}. So the free energy per site of the limit is at most $-\mathsf P(T,\mu,\mu_{\rm h}^*)$. This is the smallest value for all states that are invariant under translations \cite{Israel,ArakiMoriya}, and the states with this value are the equilibrium states. (For $U=\infty$ we admit only states $\omega$ with $\omega(w_xn_x)=0$ for all $x$. That no invariant state has a smaller free energy per site is shown directly in Step 2 of the proof of Theorem~\ref{f:thm:pairs}(a), for all $U\le\infty$.) The densities of the electrons follow from Lemma~\ref{f:lem:densities}(b) with $\nu'=\frac\nu2$, if $U_0\ge U_1$ and $T_0\le T_1$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{f:cor:segregation}]
+For $z=(\rho_{\rm e},\rho_{\rm h})\in\mathsf D$ let $n=\frac{\rho_{\rm e}}{1-\rho_{\rm h}}$, which lies in a compact subset of $(0,1)$, and let $\mu(n)$ be the number with $n(\mu(n))=n$. Let $(\mu,\mu_{\rm h})$ be the slope of a supporting plane of $\mathsf f$ at $z$. Then $z$ is the slope of a supporting plane of $\mathsf P$ at $(\mu,\mu_{\rm h})$.
+
+\emph{The chemical potential of the electrons.} Let $\mathsf K$ be a compact subset of $(-2d,2d)$ whose interior contains the numbers $\mu(n)$ for all $z\in\mathsf D$. By Lemma~\ref{f:lem:densities}(a), for $\mu'=\mu(n)$ and $\mu'_{\rm h}=p_0(\mu')$, we have $\mathsf f(z)\ge\mu'\rho_{\rm e}-(1-\rho_{\rm h})p_0(\mu')-\nu'$. On the other hand $\mathsf P(\mu,\mu_{\rm h})\ge(1-\rho_{\rm h})p_0(\mu)+\rho_{\rm h}\mu_{\rm h}$ for all $\mu\in\R$, so $\mathsf f(z)=\mu\rho_{\rm e}+\mu_{\rm h}\rho_{\rm h}-\mathsf P(\mu,\mu_{\rm h})\le\mu\rho_{\rm e}-(1-\rho_{\rm h})p_0(\mu)$. Hence
+\[
+ \big[p_0(\mu)-\mu n\big]-\big[p_0(\mu(n))-\mu(n)\,n\big]\le\frac{\nu'}{1-\rho_{\rm h}} .
+\]
+The function $\mu\mapsto p_0(\mu)-\mu n$ is convex and has its only minimum at $\mu(n)$. So $\mu$ is as close to $\mu(n)$ as we like if $\nu'$ is small, uniformly in $z\in\mathsf D$. In particular $\mu$ lies in the interior of $\mathsf K$ and $\abs{n(\mu)-n}\le\frac\nu4$ if $T$ is small, \emph{and no condition on $U$ is necessary beyond $U\ge U_1$, where $U_1$ belongs to $\mathsf K$.}
+
+\emph{The segment.} Let $\nu''\le\frac\nu8$ be so small that $\nu''<\rho_{\rm h}<1-\nu''$ for all $z\in\mathsf D$. We use Theorem~\ref{f:thm:main} for $\mathsf K$ and $\nu''$. If $\mu_{\rm h}\ne\mu_{\rm h}^*(\mu)$, all slopes of supporting planes at $(\mu,\mu_{\rm h})$ have a second component in $[0,\nu'']$ or in $[1-\nu'',1]$, and $z$ is not one of them. So $\mu_{\rm h}=\mu_{\rm h}^*(\mu)$. Let $\mathcal S$ be the convex set of the slopes of all supporting planes at this point. $\mathsf f$ is affine on $\mathcal S$. By \cite[Theorem 25.6]{Rockafellar} $z$ is a convex combination of limits of derivatives of $\mathsf P$ at points $(\mu_i,\mu_{{\rm h},i})\to(\mu,\mu_{\rm h}^*)$ where $\mathsf P$ is differentiable. There $\mu_{{\rm h},i}\ne\mu_{\rm h}^*(\mu_i)$, so by the theorem and Lemma~\ref{f:lem:densities}(b) all these limits lie in one of the two convex sets
+\[
+ \big\{r_{\rm h}\le\nu'',\ \abs{r_{\rm e}-(1-r_{\rm h})n(\mu)}\le\nu''\big\},\qquad\big\{r_{\rm h}\ge1-\nu'',\ 0\le r_{\rm e}\le2\nu''\big\} .
+\]
+So $z$ lies on a segment between a point of $\mathcal S$ in the first set and a point of $\mathcal S$ in the second one. Their distances from $(n,0)$ and $(0,1)$ are at most $\nu$.
+\end{proof}
+
+\section{Regions of any shape}\label{f:sec:regions}
+In this section $\mu_{\rm h}=\mu_L$, and $\Phi_{\rm e}$, $\Phi_{\rm h}$, $\varphi$, $\eta$ are as in Lemma~\ref{f:lem:cross}. We assume $T\le\frac\eta8$ and $s\eta\le b$, so $g(\Phi_{\rm e})\le Cb$ and $1-g(\Phi_{\rm h})\le Cb$, and $U\ge C$.
+\subsection{Surfaces}
+Let $L$ be a multiple of $s$. We divide $\Lambda$ into cubes $Q$ of the side $s$, which contain $s^d$ sites. Two different cubes are neighbors if their closures (as cubes in $\R^d$) meet, and the distance of two cubes is the smallest number of steps from a cube to a neighbor that lead from one to the other. For a union $O$ of cubes let $\cQ_O$ be the set of the cubes that have a distance of at most $2$ from $O$ and from $\Lambda\setminus O$, and $n_O$ their number. Let $\tau$ be uniformly distributed in $\{0,\dots,s-1\}^d$, $O_\tau=O+\tau$, and let $v(x)=v_\tau(x)$ be the distance of $x$ from $\Lambda\setminus O_\tau$ in the maximum norm on the torus. So $v=0$ outside of $O_\tau$. For $O=\Lambda$ let $v=\infty$. For $1\le m\le\frac s4$ and every site
+\begin{equation}\label{f:eq:prob}
+ \Prob_\tau(0<v_\tau(x)\le m)\le\frac{2dm}s,\qquad\#\{x:0<v_\tau(x)\le m\}\le Cm\,s^{d-1}n_O ,
+\end{equation}
+and all these sites lie in cubes of $\cQ_O$. For a fixed $m$ the probability of $v_\tau(x)=m$ is at most $\frac{2d}s$ if $m\ge1$. Let $1\le w\le\frac s8$ be an integer and $\varkappa(u)=\min(\max(u,0),1)$, and
+\[
+ \phi=\sin\Big(\frac\pi2\varkappa\Big(\frac vw-1\Big)\Big),\qquad\phi'=\cos\Big(\frac\pi2\varkappa\Big(\frac vw\Big)\Big),\qquad\psi=(1-\phi^2-\phi'^2)^{1/2} .
+\]
+So $\phi=1$ for $v\ge2w$, $\phi=0$ for $v\le w$, $\phi'=1$ for $v=0$, $\phi'=0$ for $v\ge w$, and the three functions change by at most $\frac Cw$ along a bond, and only for $0\le v\le2w+1$. So
+\begin{equation}\label{f:eq:grad}
+ \abs{\nabla\phi}_1^2+\abs{\nabla\phi'}_1^2+\abs{\nabla\psi}_1^2\le\frac Cw\,s^{d-1}n_O .
+\end{equation}
+For a cube $Q$ let $\#\partial W_Q$ be the number of the bonds between $W$ and $\Omega$ that meet $Q$.
+
+\subsection{Regions with many electrons}
+For a function $0\le\phi\le1$ let
+\[
+ \cF_\phi(f)=\E\Big[\Tr(h+U\one_W-\mu)\phi\Gamma_W\phi-T\,\Tr\phi\,\s(\Gamma_W)\,\phi-\mu_L\sum_{x\in W}\phi(x)^2\Big]-T\,S(\Prob_{\supp\phi}) .
+\]
+\begin{proposition}\label{f:prop:e}
+For all $O$ and all states $f$, with $\phi=\phi_\tau$ as above and with the mean $\E_\tau$ over $\tau$,
+\[
+ \E_\tau\cF_\phi(f)+\frac1s\Big(\E_\tau\E\sum_{x\in W}\phi(x)^2-3b\,\E_\tau\sum_x\phi(x)^2\Big)_+\ge\varphi\,\E_\tau\sum_x\phi(x)^2-\mathfrak p_{\rm e}-o(N),
+\]
+\[
+ \mathfrak p_{\rm e}=C\Big(\frac1w+b+w\eta\Big)s^{d-1}n_O+\frac Cs\sum_{Q\in\cQ_O}\E\big(w\,\#\partial W_Q+\abs{W\cap Q}\big) .
+\]
+\end{proposition}
+\emph{There is no condition on the form of $O$ or on the state $f$ near the surface, and all losses are sums over the cubes near the surface.} (If the surface is of the order of the volume, the price is so too.)
+\begin{proof}
+Let $\Phi=\Phi_{\rm e}$ with the law $\Prob'$ and the matrices $\Gamma'_{W'}$, and let $\Phi_t$ be its translate by a vector $t$, which is uniformly distributed on the torus. We fix $\tau$ and $t$ and take $W$ from $f$ and $W'$ from $\Phi_t$, independently. Let $X=\{v\ge2w\}$ and $X'=\{v=0\}$ be the sets where $\phi=1$ and $\phi'=1$, $Y=\{w<v<2w\}$ and $Y'=\{0<v<w\}$. The new state has the heavy particles
+\[
+ W^{\rm new}=(W\cap X)\cup(W'\cap X')
+\]
+and the density matrix
+\[
+ \Gamma^{\rm new}=\phi\,\tilde\Gamma\,\phi+\psi\,\gamma\,\psi+\phi'\,\tilde\Gamma'\,\phi',\qquad\tilde\Gamma=\one_{B^c}\Gamma_W\one_{B^c}+\one_B\gamma\one_B,\quad B=W\cap Y,
+\]
+and $\tilde\Gamma'$ is defined in the same way with $\Gamma'_{W'}$ and $B'=W'\cap Y'$. \emph{So at all sites with $0<v<2w$ the heavy particles are removed, and their places are filled with the free gas.} By \eqref{f:eq:jensen} $0\le\Gamma^{\rm new}\le1$, and for $U=\infty$ it vanishes on $W^{\rm new}$, because there only one of the three functions is not zero. (More precisely, the density matrix of the new state for a given $W^{\rm new}$ is the conditional mean of $\Gamma^{\rm new}$, see \eqref{f:eq:convex}.) The mixture of these states over $\tau$ and $t$ is the state $\Xi$. We estimate $\cF^{\mu_L}(\Xi)$ from above.
+
+\emph{The electrons of $f$.} By \eqref{f:eq:jensen} they contribute at most
+\begin{equation}\label{f:eq:partf}
+ \Tr(h-\mu)\phi\tilde\Gamma\phi-T\,\Tr\phi\,\s(\tilde\Gamma)\,\phi+U\sum_{x\in W\cap X}\Gamma_W(x,x) .
+\end{equation}
+We compare this with the same expression for $\Gamma_W$ and with the sum over $x\in W$ with the weight $\phi(x)^2$. If the electrons on $B$ are removed, we gain at least $(U-4d)\sum_{x\in B}\phi(x)^2\Gamma_W(x,x)$, because $h+U-\mu\ge U-4d$, and we lose the bonds $\langle x,y\rangle$ with $x\in B$, $y\notin B$ and $\phi(y)>0$. For each of them this is at most $2\phi(x)\phi(y)\abs{\Gamma_W(x,y)}\le\frac U{8d}\phi(x)^2\Gamma_W(x,x)+\frac{8d}U$. The terms with $\Gamma_W(x,x)$ are compensated, because every site has $2d$ bonds. If such a $y$ is not in $\Omega$, then $y\in W$ and $v(y)=2w$. \emph{So the loss is at most $\frac CU$ for every bond between $\Omega$ and $W$ that meets $Y$ and for every heavy particle with $v=2w$, and no loss is proportional to $\abs Y$.} By \eqref{f:eq:opconcave} and since $\s\le\log2$, the change of the entropy costs at most $T\log2\,\abs Y$. For the gas in $B$ we use Lemma~\ref{f:lem:gas}. The bonds between $B$ and its complement go to $\Omega$, or to $W\cap X$, or to points with $\phi=0$. For the last ones $\phi(x)^2$ is a term of $\abs{\nabla\phi}_1^2$. So \eqref{f:eq:partf} is at most
+\begin{multline*}
+ \Tr(h+U\one_W-\mu)\phi\Gamma_W\phi-T\,\Tr\phi\,\s(\Gamma_W)\,\phi-p_L\sum_{x\in B}\phi(x)^2\\
+ +2\abs{\nabla\phi}^2_1+T\,\abs Y+C\,\#\partial W_Y+C\,\abs{W\cap\{v=2w\}} ,
+\end{multline*}
+where $\#\partial W_Y$ is the number of the bonds between $W$ and $\Omega$ that meet $Y$. Moreover $-p_L\le-\mu_L+2\eta$ for large $L$. So with the term $-\mu_L\abs{W\cap X}$ we get $-\mu_L\sum_{x\in W}\phi(x)^2$, up to $2\eta\abs Y$.
+
+\emph{The gas in the layer} contributes at most $-p_L\sum\psi(x)^2+\abs{\nabla\psi}_1^2$, by Lemma~\ref{f:lem:gas} for $B=\Lambda$.
+
+\emph{The electrons of $\Phi_t$.} The same estimate holds, with $\phi'$, $Y'$ and the points of $W'$ with $v=0$ next to $Y'$. In the mean over $t$ all sites are equivalent, and by \eqref{f:eq:minimizers} the mean number of the bonds in $\partial W'$ at a site is at most $C\eta$, and the density of $W'$ is at most $Cb$. By the formula before \eqref{f:eq:ims}
+\[
+ \E_t\Tr(h+U\one_{W'}-\mu)\phi'\Gamma'\phi'\le\frac{\sum\phi'(x)^2}N\,\Tr(h+U\one_{W'}-\mu)\Gamma'+\abs{\nabla\phi'}_1^2 ,
+\]
+in the mean over $W'$, and $\Tr\phi'\s(\Gamma')\phi'$ has the mean $\frac1N\sum\phi'(x)^2\,\Tr\s(\Gamma')$.
+
+\emph{The entropy of the heavy particles.} For given $\tau$ and $t$ the sets $W\cap X$ and $W'\cap X'$ are independent. By \eqref{f:eq:entropy} and since a set $Y$ has at most the entropy $\abs Y\log2$, the mean over $t$ of the entropy of $W^{\rm new}$ is
+\begin{align*}
+ S(\Prob_X)+\E_tS(\Prob'_{X'-t})&\ge S(\Prob_{\supp\phi})-\abs Y\log2+\frac{\abs{X'}}N\,S(\Prob')\\
+ &\ge S(\Prob_{\supp\phi})+\frac{\sum\phi'(x)^2}N\,S(\Prob')-\abs{Y\cup Y'}\log2 .
+\end{align*}
+\emph{Here the form of the region could have been important, but it is not.}
+
+\emph{The penalty.} We have $\sum(\phi^2+\psi^2+\phi'^2)=N$, $\abs{W\cap X}\le\sum_{x\in W}\phi(x)^2$ and $\E_t\E'\abs{W'\cap X'}\le g(\Phi)\sum\phi'(x)^2$. Since $(\cdot)_+$ is increasing, subadditive and homogeneous,
+\[
+ N\,(g(\Xi)-3b)_+\le\Big(\E_\tau\E\sum_{x\in W}\phi^2-3b\,\E_\tau\sum\phi^2\Big)_++\frac{\E_\tau\sum\phi'^2}N\,N\,(g(\Phi)-3b)_+ .
+\]
+
+\emph{The sum.} Since $\varphi N\le\cF_{\rm e}^{\mu_L}(\Xi)$ and $\cF_{\rm e}^{\mu_L}(\Phi)=\varphi N$, we have with \eqref{f:eq:convex}
+\[
+ \varphi N\le\big[\text{left side of the claim}\big]+\varphi\,\E_\tau\sum\phi'^2-p_L\,\E_\tau\sum\psi^2+\text{errors},
+\]
+and $-p_L\le\varphi+5\eta$ for large $L$ by \eqref{f:eq:phi}. So with $\sum(\phi^2+\psi^2+\phi'^2)=N$ this is the claim. By \eqref{f:eq:prob} and \eqref{f:eq:grad} the errors are at most $\mathfrak p_{\rm e}$, where the mean over $\tau$ of $\#\partial W_Y$ is at most $\frac{Cw}s\sum_{Q\in\cQ_O}\#\partial W_Q$, and the mean number of the points of $W$ with $v=2w$ is at most $\frac Cs\sum_{Q\in\cQ_O}\abs{W\cap Q}$.
+\end{proof}
+
+\subsection{Regions with many heavy particles}
+Let now $A=O_\tau$ and $A^\circ=\{x:v_\tau(x)\ge2\}$, the set of the sites of $A$ that have no neighbor outside of $A$, also not a diagonal one. Let
+\[
+ \cF_A(f)=\E\big[\Tr(h+U\one_W-\mu)\one_{A^\circ}\Gamma_W\one_{A^\circ}-T\,\Tr\one_{A^\circ}\s(\Gamma_W)-\mu_L\abs{W\cap A}\big]-T\,S(\Prob_A) .
+\]
+\begin{proposition}\label{f:prop:h}
+For all $O$ and all states $f$
+\[
+ \E_\tau\cF_A(f)+\frac1s\Big(\E_\tau\E\,\abs{\Omega\cap A}-3b\,\E_\tau\abs A\Big)_+\ge\varphi\,\E_\tau\abs A-Cb\,s^{d-1}n_O .
+\]
+\end{proposition}
+\begin{proof}
+Let $\Phi=\Phi_{\rm h}$. With the notation of the last proof the new state has $W^{\rm new}=(W\cap A)\cup(W'\cap A^c)$ and $\Gamma^{\rm new}=\one_{A^\circ}\Gamma_W\one_{A^\circ}+\one_{A^c}\Gamma'_{W'}\one_{A^c}$. There are no bonds between $A^\circ$ and $A^c$. So its free energy is at most $\cF_A(f)$ plus the one of $\Phi_t$ in $A^c$. In the mean over $t$ the latter is at most $\frac{\abs{A^c}}N$ times $\cF^{\mu_L}(\Phi)$, up to the bonds between $A^c$ and $A$, which are missing. For each of them we lose in the mean at most twice the density of the electrons in $\Phi$, since $2\abs{\Gamma'(x,y)}\le\Gamma'(x,x)+\Gamma'(y,y)$. This density is at most $1-g(\Phi)+\frac{C\eta}U\le Cb$. The entropy is estimated as before, and for the penalty we use $\abs\Omega-3bN=(\abs{\Omega\cap A}-3b\abs A)+(\abs{\Omega\cap A^c}-3b\abs{A^c})$ for the new state. So $\varphi N\le[\text{left side}]+\varphi\,\E_\tau\abs{A^c}+Cbs^{d-1}n_O$.
+\end{proof}
+
+\section{Labels and contours}\label{f:sec:labels}
+We use the blocks and the order of the reading of \cite{M}. But here the labels are functions of $W$, and this makes everything simpler. We give the proofs.
+\subsection{The reading}
+Let $\ell_1=s$ and $\ell_{j+1}=\ell_j^2$ for $j\ge1$. Let $k\ge2$, and let $L\ge3\ell_k$ be a multiple of $\ell_k$. The blocks of level $j\le k$ are the cubes of a grid with the side $\ell_j$, and every block of level $j+1$ is a union of blocks of level $j$, its children. The blocks of level one are the cubes $Q$. Neighbors are defined as before, and $3B$ is the union of a block $B$ and its neighbors of the same level. Let $u_B=\abs{W\cap B}/\abs B$ and
+\[
+ b_j=(2-2^{1-j})\,b,\qquad\gamma_1=b,\quad\gamma_j=b_j-b_{j-1}=2^{1-j}b\ \ (j\ge2),\qquad\text{so }b\le b_j\le2b .
+\]
+A block $B$ of level $j$ has the label $\rm e$ if $u_B\le b_j$, the label $\rm h$ if $u_B\ge1-b_j$, and the label $\rm n$ otherwise. Let $M\ge20$ be an integer with $M+2\le s$. A block of a level $j\ge2$ that has been read is \emph{deep}, if its label is $\rm e$ or $\rm h$, its children have not been read, and all its neighbors that have been read have the same label.
+\begin{enumerate}[label=(R\arabic*),leftmargin=2.8em]
+\item All blocks of level $k$ are read.
+\item If there is a block of a level $j\ge2$ that has been read, is not deep, and whose children have not been read, then the children of the first such block are read, for some fixed order of all blocks. We repeat this until there is no such block.
+\item Now every cube has been read, or it lies in exactly one deep block, and it has not been read. We say that a cube is of the kind $\sfE$, $\sfH$, $\sfN$, if it has been read and has the label $\rm e$, $\rm h$, $\rm n$, and a cube in a deep block is of the kind $\sfE$ or $\sfH$, if the label of the block is $\rm e$ or $\rm h$. The \emph{contour} is the set of the cubes of $\sfN$ and of the pairs of neighbors $Q\in\sfE$, $Q'\in\sfH$. If a deep block has a distance of at most $M$ cubes from a cube that occurs in the contour, we take such a block of the highest level, the first one in the fixed order, and read its children. Then we go back to (R2).
+\end{enumerate}
+We stop when there is nothing more to read. The result, that is, the list of the blocks that have been read and of their labels, is called a \emph{leaf} $\lambda$. It is a function of $W$. From now on the kinds and the contour are the final ones, which depend only on the leaf. $\dist(Q)$ is the distance of a cube from the contour. So all cubes with $\dist(Q)\le M$ have been read, and all cubes in a deep block are of the kind of this block. Let
+\[
+ \Pay(\lambda)=\#\sfN+\#\{(Q,Q')\text{ neighbors},\ Q\in\sfE,\ Q'\in\sfH\},
+\]
+and let $\Pay_A$ be the part with cubes in $A$, for a pair of neighbors with both cubes in $A$.
+\begin{lemma}\label{f:lem:contour}
+Let $b\le\frac1{16}$. For every leaf:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If a block $B$ of level $j$ has been read and has the label $\rm n$, then $\Pay_B\ge c\,\gamma_j(\ell_j/s)^{d-1}$. If two neighbors $B,B'$ of level $j$ have been read and have the labels $\rm e$ and $\rm h$, and if $B_0$ is a cube that consists of $2^d$ blocks of level $j$ and contains both, then $\Pay_{B_0}\ge c\,(\ell_j/s)^{d-1}$.
+\item If the children of a block $B'$ have been read, then $\Pay_{3B'}\ge1$.
+\item At most $Cr^d\Pay$ cubes have a distance of at most $r$ from the contour, for every $r\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(c) is clear. A block $B$ of level $j\ge2$ whose children have been read is the disjoint union of deep blocks of lower levels and of cubes that have been read. So the mean of $u$ over the part of the kind $\sfE$ is at most $b_{j-1}$, and over the part of the kind $\sfH$ it is at least $1-b_{j-1}$. In particular, for every block that has been read:
+\begin{equation}\label{f:eq:kinds}
+ \text{if $B$ has the label ${\rm e}$, then not all of its cubes are of the kind $\sfH$, and the same for ${\rm h}$ and $\sfE$.}
+\end{equation}
+Moreover, a connected set of cubes in which there is a cube that is not of the kind $\sfE$ and a cube that is not of the kind $\sfH$ contains a cube of $\sfN$ or a pair of neighbors of the kinds $\sfE$, $\sfH$.
+
+(a) For $j=1$ this is clear. Let $j\ge2$. The blocks in (a) are not deep, so their children have been read. Let $\phi_{\rm e},\phi_{\rm h},\phi_{\rm n}$ be the parts of the volume of $B$ of the three kinds. Let $B$ have the label $\rm n$. If $\phi_{\rm n}\ge\frac14\gamma_j$, then $\Pay_B\ge\frac14\gamma_j(\ell_j/s)^d$. Otherwise $b_j\le u_B\le b_{j-1}+\phi_{\rm h}+\phi_{\rm n}$ gives $\phi_{\rm h}\ge\frac34\gamma_j$, and in the same way $\phi_{\rm e}\ge\frac34\gamma_j$. By the isoperimetric inequality for unions of cubes in the cube $B$ there are at least $c\gamma_j(\ell_j/s)^{d-1}$ pairs of neighbors $Q\in\sfE$, $Q'\notin\sfE$ in $B$. Each of them is a pair of the contour, or $Q'\in\sfN$, and every $Q'$ belongs to at most $3^d$ pairs. Now let $B$ and $B'$ have the labels $\rm e$ and $\rm h$. If the cubes of $\sfN$ have at least the part $\frac14$ of the volume of $B$ or of $B'$, we are done. Otherwise $(1-2b)\phi_{\rm h}\le u_B\le2b$ in $B$, so $\phi_{\rm e}\ge\frac12$ there, and in $B'$ the part of $\sfE$ is at most $\frac{2b}{1-2b}\le\frac12$. The same inequality in $B_0$ gives the claim. (All cubes in $B_0$ have a kind, also if they lie in blocks of level $j$ that have not been read.)
+
+(b) Let the children of $B'$ be read by (R2). Then $B'$ is not deep. If its label is $\rm n$, or if a neighbor of $B'$ has the label $\rm n$, this follows from (a). Otherwise $B'$ and a neighbor $B''$ have the labels $\rm e$ and $\rm h$. By \eqref{f:eq:kinds} the connected set $B'\cup B''$ contains a cube that is not of the kind $\sfE$ and a cube that is not of the kind $\sfH$. Now let the children of $B'$ be read by (R3), and let $j$ be the level of $B'$. We consider the contour of this moment. By the choice of the highest level all deep blocks at a distance of at most $M$ from it have a level of at most $j$. There is a cube of this contour at a distance of at most $M$ from $B'$. If it belongs to $\sfN$, it has been read, it belongs to $\sfN$ at the end, and it lies in $3B'$, since $(M+2)s\le\ell_2\le\ell_j$. Otherwise it belongs to a pair $Q,Q'$ of neighbors of the kinds $\sfE$ and $\sfH$ at this moment, and both lie in $3B'$. If they have the same kinds at the end, or if one of them belongs to $\sfN$ at the end, we are done. Otherwise the kind of one of them, for example $Q$, has changed from $\sfE$ to $\sfH$. Then $Q$ had not been read at this moment, and was in a deep block $B_1$ with the label $\rm e$ and with a level of at most $j$. The block of level $j$ that contains $B_1$ has a distance of at most $M+1$ cubes from $B'$, so $B_1\subset3B'$. At the end $B_1$ contains $Q$, which is not of the kind $\sfE$, and by \eqref{f:eq:kinds} a cube that is not of the kind $\sfH$. So there is a cube of $\sfN$ or a pair in $B_1$. The other case is the same.
+\end{proof}
+
+\section{The free energy of a leaf}\label{f:sec:leaf}
+\begin{proposition}\label{f:prop:leaf}
+There are $b_*,c_0>0$ and $U_0<\infty$, which depend only on $d$ and $\mathsf K$, and for every $0<b\le b_*$ there are $w,M,s$ and $0<\eta_0\le\frac b{4s}$, which depend only on $d$, $\mathsf K$ and $b$, such that for $U_0\le U\le\infty$, $0<\eta\le\eta_0$, $0<T\le\frac\eta8$, every number $k$ of levels, every large multiple $L$ of $\ell_k$, every leaf $\lambda$ and every state $f$ whose sets $W$ all have the leaf $\lambda$
+\[
+ \cF^{\mu_L}(f)\ge\varphi N+K\,\Pay(\lambda)-o(N),\qquad K=c_0\,b^{(d-1)/d}s^{d-1} .
+\]
+For a fixed $k$ the $o(N)$ is uniform in $\lambda$ and $f$.
+\end{proposition}
+\begin{proof}
+The numbers are chosen in the order $b$, $w$, $M$, $s$, $\eta_0$. \emph{The number $U_0$ does not depend on them, because every loss with a factor $\frac1U$ belongs to a bond between $\Omega$ and $W$, and such a bond has a price.} Let $\cN$ be the union of the cubes with $\dist(Q)\le M$, so $\abs\cN\le CM^ds^d\Pay$ by Lemma~\ref{f:lem:contour}(c).
+
+\emph{Step 1, the regions.} For $10\le r\le M-10$ let $O_r$ be the union of the cubes of $\sfE$ with $\dist(Q)>r$, and let $O_r'$ be the union of the cubes of $\sfH$ with $\dist(Q)>r$. A path of cubes whose distance from the contour is positive lies in $\sfE$ or in $\sfH$. So the cubes in $\cQ_{O_r}$ belong to $\sfE$, the cubes in $\cQ_{O_r'}$ belong to $\sfH$, and all of them have been read and satisfy $\abs{\dist(Q)-r}\le3$. Hence
+\begin{equation}\label{f:eq:areas}
+ n_{O_r}+n_{O_r'}\le Cr^d\Pay,\qquad\abs{W\cap Q}\le bs^d\ (Q\in\cQ_{O_r}),\qquad\abs{\Omega\cap Q}\le bs^d\ (Q\in\cQ_{O_r'}) .
+\end{equation}
+Let $\phi$ be the function in Proposition~\ref{f:prop:e} for $O_r$ and $\tau$, and $A$, $A^\circ$ the sets in Proposition~\ref{f:prop:h} for $O_r'$ and an independent $\tau'$. The support of $\phi$ and $A$ have a distance of more than $s$. Let
+\[
+ \psi=(1-\phi^2-\one_{A^\circ})^{1/2} .
+\]
+The set where $\psi\ne0$ lies in $\cN$. On the cubes with $\dist(Q)\le r-1$ we have $\phi=\one_A=0$ and $\psi=1$.
+
+\emph{Step 2, the decomposition.} By \eqref{f:eq:entropy} $S(\Prob)\le S(\Prob_{\supp\phi})+S(\Prob_A)+\abs\cN\log2$, and $\Tr\s(\Gamma_W)$ is the sum of $\Tr\phi\s(\Gamma_W)\phi$, $\Tr\one_{A^\circ}\s(\Gamma_W)$ and $\Tr\psi\s(\Gamma_W)\psi\le\abs\cN\log2$. With \eqref{f:eq:ims}
+\begin{multline}\label{f:eq:split}
+ \cF^{\mu_L}(f)\ge\cF_\phi(f)+\cF_A(f)+\E\Big[\Tr(h+U\one_W-\mu)\psi\Gamma_W\psi-\mu_L\sum_{x\in W}(1-\phi(x)^2-\one_A(x))\Big]\\
+ -(2T\log2)\,\abs\cN-\frac Cw\,s^{d-1}n_{O_r}-2\,\E\sum_{\langle x,y\rangle:\,x\in A^\circ,\,y\notin A^\circ}\abs{\Gamma_W(x,y)} .
+\end{multline}
+In the last sum $v_{\tau'}(x)=2$, $v_{\tau'}(y)=1$ and $\psi(y)=1$. If both ends are in $W$, we use $2\abs{\Gamma_W(x,y)}\le\Gamma_W(x,x)+\Gamma_W(y,y)$. Otherwise one of the ends is in $\Omega$, and we use $\abs{\Gamma_W(x,y)}\le1$. Let $\cE_Q=\sum_{x\in W\cap Q}\Gamma_W(x,x)$. By \eqref{f:eq:prob} and \eqref{f:eq:areas} the mean over $\tau'$ of the last term is at most
+\[
+ Cb\,s^{d-1}n_{O_r'}+\frac Cs\sum_{Q\in\cQ_{O_r'}}\E\,\cE_Q+2d\,\E_{\tau'}\E\sum_{y\in W}\psi(y)^2\Gamma_W(y,y) .
+\]
+
+\emph{Step 3, near the contour.} Let $D=\psi^2\one_\Omega$. We use Lemma~\ref{f:lem:lower} for the bracket in \eqref{f:eq:split}. For $U\ge16d$ a half of its term with $\frac U2$ is larger than the last sum above. For a bond between $x\in\Omega$ and $y\in W$ we have $D(x)-D(y)=\psi(x)^2$. So if $\psi(x)=1$, the loss $\frac{8d}U\psi(x)^2$ is at most $\frac12c_*(D(x)-D(y))^2$ for $U\ge\frac{16d}{c_*}$. If $0<\psi(x)<1$, then $w<v_\tau(x)<2w$, and by \eqref{f:eq:prob} the mean over $\tau$ of the number of these bonds is at most $\frac{Cw}s\sum_{Q\in\cQ_{O_r}}\#\partial W_Q$. So in the mean over $\tau$ and $\tau'$ the bracket minus the last sum is at least the mean of
+\begin{multline*}
+ -p_0\sum_{x\in\Omega}\psi(x)^2-\mu_L\sum_{x\in W}(1-\phi(x)^2-\one_A(x))+\tfrac12c_*\sum_{\langle x,y\rangle}(D(x)-D(y))^2\\
+ +\frac U4\sum_{x\in W}\psi(x)^2\Gamma_W(x,x)-\frac{Cw}s\sum_{Q\in\cQ_{O_r}}\#\partial W_Q-o(N) .
+\end{multline*}
+We have $\psi^2=(1-\phi^2-\one_A)+\one_{A\setminus A^\circ}$, and by \eqref{f:eq:phi} $-\mu_L\ge\varphi$ and $-p_0\ge-p_L-o(1)\ge\varphi-o(1)$. So the first two terms are at least
+\[
+ \varphi\sum_x(1-\phi(x)^2-\one_A(x))-p_0\,\abs{\Omega\cap(A\setminus A^\circ)}-o(N),
+\]
+and the mean of the absolute value of the second term is at most $Cb\,s^{d-1}n_{O_r'}$ by \eqref{f:eq:prob} and \eqref{f:eq:areas}.
+
+\emph{Step 4, the penalties.} Let $O^-$ be the union of the cubes of $O_r$ that do not belong to $\cQ_{O_r}$. There $\phi=1$. A deep block with the label $\rm e$ has a distance of more than $M$ from the contour, so all its cubes belong to $O^-$. The other cubes of $O^-$ have been read and have the label $\rm e$. So $\abs{W\cap O^-}\le2b\abs{O^-}$, \emph{although nothing is known about the single cubes in the deep blocks}, and
+\[
+ \sum_{x\in W}\phi(x)^2-3b\sum_x\phi(x)^2\le\sum_{Q\in\cQ_{O_r}}\abs{W\cap Q}\le bs^dn_{O_r} .
+\]
+So the penalty in Proposition~\ref{f:prop:e} is at most $bs^{d-1}n_{O_r}$. In the same way the one in Proposition~\ref{f:prop:h} is at most $bs^{d-1}n_{O_r'}$.
+
+\emph{Step 5, the sum for a fixed $r$.} We add up, take the mean over $\tau$ and $\tau'$, and use the two propositions. The volume terms are $\varphi$ times $\sum(\phi^2+\one_A+(1-\phi^2-\one_A))=N$. So
+\begin{multline}\label{f:eq:leafsum}
+ \cF^{\mu_L}(f)\ge\varphi N+\E_{\tau,\tau'}\E\Big[\tfrac12c_*\sum_{\langle x,y\rangle}(D(x)-D(y))^2+\frac U4\sum_{x\in W}\psi(x)^2\Gamma_W(x,x)\Big]\\
+ -C\Big(\frac1w+b\Big)s^{d-1}\big(n_{O_r}+n_{O_r'}\big)-\frac{Cw}s\sum_{Q\in\cQ_{O_r}}\E\,\#\partial W_Q-\frac Cs\sum_{Q\in\cQ_{O_r'}}\E\,\cE_Q-C_{w,M,s}\,\eta\,\Pay-o(N) .
+\end{multline}
+
+\emph{Step 6, the gain.} A bond between $\Omega$ and $W$ with $\psi=1$ at both ends contributes $1$ to the first sum in \eqref{f:eq:leafsum}. In a cube $Q$ of $\sfN$ we have $b<u_Q<1-b$, so by the isoperimetric inequality for sets of sites in a cube there are at least $cb^{(d-1)/d}s^{d-1}$ such bonds in $Q$. If $Q\in\sfE$ and $Q'\in\sfH$ are neighbors, which have been read, then both lie in a cube of the side $2s$, in which $\Omega$ and $W$ have at least $(1-b)s^d$ sites each, so it contains at least $cs^{d-1}$ such bonds. Every bond is counted at most $C$ times. So for a suitable $c_0$ the bracket in \eqref{f:eq:leafsum} is at least
+\[
+ 4c_0\,b^{(d-1)/d}s^{d-1}\Pay+c\sum_{\dist(Q)\le r-4}\big(\#\partial W_Q+\cE_Q\big) .
+\]
+
+\emph{Step 7, the mean over $r$.} We take the mean of \eqref{f:eq:leafsum} with the weights $\pi_r=c\,2^{-r}$, $10\le r\le M-10$, $\sum\pi_r=1$. By \eqref{f:eq:areas} the mean of $n_{O_r}+n_{O_r'}$ is at most $C\Pay$. A cube $Q$ belongs to $\cQ_{O_r}$ or $\cQ_{O_r'}$ only if $\abs{\dist(Q)-r}\le3$, with a probability of at most $C2^{-\dist(Q)}$. If $\dist(Q)\le M-14$, the probability of $\dist(Q)\le r-4$ is at least $c2^{-\dist(Q)}$. So for $s\ge Cw$ the terms with $\#\partial W_Q$ and $\cE_Q$ for these cubes are compensated by the gain. For the other cubes we use $\#\partial W_Q+\cE_Q\le Cs^d$. There are at most $CM^d\Pay$ of them, so they cost at most $CwM^d2^{-M}s^{d-1}\Pay$. Together
+\[
+ \cF^{\mu_L}(f)\ge\varphi N+\Big[4c_0b^{(d-1)/d}-C\Big(\frac1w+b\Big)-CwM^d2^{-M}\Big]s^{d-1}\Pay-C_{w,M,s}\,\eta\,\Pay-o(N) .
+\]
+We choose $b_*$ such that $Cb\le c_0b^{(d-1)/d}$ for $b\le b_*$, then $w$, $M$ and $s$ large, and then $\eta_0$ small. \emph{Here we use that the surface of a small part of the volume is large, $b^{(d-1)/d}\gg b$.} If there is no contour, all cubes are of one kind, $\phi=1$ or $A=A^\circ=\Lambda$, and the claim is one of the two propositions.
+\end{proof}
+
+\section{The number of the leaves, and the end of the proof}\label{f:sec:end}
+\begin{proposition}\label{f:prop:count}
+There is a number $\beta_0$, which depends only on $d$, $b$ and $s$, such that for all $\beta\ge\beta_0$ and all $k$
+\[
+ \log\sum_\lambda e^{-\beta\,\Pay(\lambda)}\le\log2+\delta_k(\beta)\,N,\qquad\ell_k^d\,\delta_k(\beta)\to0\quad(k\to\infty),
+\]
+and $\delta_k(\beta)$ is a decreasing function of $\beta$.
+\end{proposition}
+\begin{proof}
+We call a block of level $j$ that has been read \emph{bad}, if it has the label $\rm n$ or a neighbor of level $j$ that has been read and has another label. Let $\mathfrak B_j$ be the set of the bad blocks of level $j$, and $n_j$ their number.
+
+\emph{Step 1.} By Lemma~\ref{f:lem:contour}(a), and since every block of level $j$ belongs to at most $C$ of the cubes that are used there,
+\begin{equation}\label{f:eq:bad}
+ \Pay(\lambda)\ge\frac{n_j}{C_j},\qquad C_j=\frac C{\gamma_j}\Big(\frac s{\ell_j}\Big)^{d-1}\qquad(1\le j\le k) .
+\end{equation}
+
+\emph{Step 2, what determines a leaf.} The order of the reading is deterministic: which block is read next, and when the reading stops, is a function of the labels that have been found before. The children of a block are read together, in a fixed order. For $j<k$ let the \emph{string} of level $j$ be the list of the blocks of level $j$ that are read, in the order of the reading, where only the following is noted for each of them: ``not bad'', or its label if it is bad. We claim that the leaf is determined by $\mathfrak B_k$ with the labels of its blocks and by the strings of the levels $j<k$, if $\mathfrak B_k\ne\emptyset$, and that there are two leaves with $\mathfrak B_k=\emptyset$.
+
+In fact, a block that is not bad has the label $\rm e$ or $\rm h$, and all its neighbors of the same level that have been read have the same label. At the level $k$ all blocks are read. If $\mathfrak B_k=\emptyset$, all have the same label, all are deep, there is no contour, and nothing more is read. Otherwise there is a path of neighbors from any block to $\mathfrak B_k$, and the block has the label of the first bad block on this path. So all labels of level $k$ are known. Now assume that all labels up to some moment are known. Then we know the block $B'$ whose children are read next, and its level $j+1$. The next $(\ell_{j+1}/\ell_j)^d$ entries of the string of level $j$ belong to the children of $B'$, which form a connected set. If one of them is bad, the labels of all of them follow as before. If none of them is bad, they all have the label $\rm e$, or all the label $\rm h$. Since $u_{B'}$ is the mean of the numbers $u$ of the children and $b_j\le b_{j+1}$, $B'$ has the same label in this case. So the labels of the children are known too.
+
+\emph{Step 3, the count.} Let $n\ge1$ be an integer. We count the leaves with $\Pay(\lambda)=n$ and with a given nonempty set $\mathfrak B_k$ with given labels. By Lemma~\ref{f:lem:contour}(b) the children of at most $Cn$ blocks of level $j+1$ are read. So the string of level $j$ has at most the length $N_j=C\ell_j^dn$, and by \eqref{f:eq:bad} it has at most $C_jn$ bad entries, with three possible labels. We write ``not bad'' for the missing entries. This does not identify two leaves, because the reconstruction in Step 2 finds also the moment when the reading stops, and does not use the rest of the strings. So we get at most $\sum_{m\le C_jn}3^m\binom{N_j}m$ strings. This number is $1$ if $C_jn<1$. Otherwise it is at most $\exp\big(C\,C_jn\log(C\ell_j^d/\min(C_j,1))\big)$, and the logarithm is at most $C\log\ell_j+C\log\frac1{\gamma_j}$. The sum of $C_j(\log\ell_j+\log\frac1{\gamma_j})$ over $j\ge1$ is finite, because $\ell_j=s^{2^{j-1}}$ and $\gamma_j\ge2^{-j}b$. So there are at most $e^{C'n}$ such leaves, where $C'$ depends on $d$, $b$ and $s$, \emph{and not on $k$ and $L$.}
+
+If $\mathfrak B_k\ne\emptyset$, then $\Pay\ge1$. Let $\beta\ge\beta_0=4C'+4$. We use \eqref{f:eq:bad} for $j=k$ with a half of $\beta$, and $\sum_{n\ge1}e^{C'n-\beta n/2}\le1$. With $x_k=3\exp(-\frac\beta{2C_k})$
+\[
+ \sum_\lambda e^{-\beta\,\Pay(\lambda)}\le2+\sum_{m\ge1}\binom{N/\ell_k^d}mx_k^m\le1+\exp\Big(\frac{x_kN}{\ell_k^d}\Big)\le2\exp\Big(\frac{x_kN}{\ell_k^d}\Big) .
+\]
+So the claim holds with $\delta_k=x_k\ell_k^{-d}$, since $C_k\to0$ and so $x_k\to0$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{f:prop:main}]
+Let $b\le b_*$, let $U_0$ and $w,M,s,\eta_0$ be as in Proposition~\ref{f:prop:leaf}, $\eta\le\eta_0$ and $\eta\le\frac b{4s}$, and $T_0=\min(\frac\eta8,\frac K{2\beta_0})$. Let $f$ be a state for which $\cF^{\mu_L}$ is minimal, and let $p_\lambda$ be the probability that $W$ has the leaf $\lambda$, and $f_\lambda$ the state under this condition. Since the leaf is a function of $W$, $S(\Prob)=\sum_\lambda p_\lambda S(\Prob_\lambda)-\sum_\lambda p_\lambda\log p_\lambda$. So by Proposition~\ref{f:prop:leaf}
+\[
+ -\mathsf P_L(\mu_L)N=\sum_\lambda p_\lambda\big(\cF^{\mu_L}(f_\lambda)+T\log p_\lambda\big)\ge\varphi N+\sum_\lambda p_\lambda\big(K\,\Pay(\lambda)+T\log p_\lambda\big)-o(N) .
+\]
+The last sum is at least $-T\log\sum_\lambda e^{-K\Pay(\lambda)/T}$, by the variational principle for finitely many numbers. Since $\frac KT\ge\beta_0$, Proposition~\ref{f:prop:count} gives $-\mathsf P_L(\mu_L)\ge\varphi-T\delta_k(\frac KT)-o(1)$ as $L\to\infty$ along the multiples of $\ell_k$. The numbers $\eta$ and $T_0$ do not depend on $k$. So for a sequence $k\to\infty$ and sides $L_k$ that grow fast enough we get the claim.
+\end{proof}
+
+\subsection{All equilibrium states}
+\begin{proof}[Proof of Theorem~\ref{f:thm:pairs}(a)]
+Let $b\le\min(b_*,\frac\nu{16})$, and let $\eta$ and $T_0$ be as in the last proof and as in the proof of Theorem~\ref{f:thm:main}. We fix $T\le T_0$, $\mu\in\mathsf K$ and $U\ge U_0$, and write $\delta_k=\delta_k(\frac K{2T})$ and $x_k=\ell_k^d\delta_k$. \emph{We shall use that $x_k\to0$.} For a fixed $k$ every error $o(N)$ is at most $T\delta_kN$ if $L$ is large enough. So for every $k$ we can choose a multiple $L=L_k$ of $\ell_k$ for which this is true for the errors in the last proof and below.
+
+\emph{Step 1, $\mu_L$ is close to $\mu_{\rm h}^*$.} By the last proof $\mathsf P_L(\mu_L)\le-\varphi+2T\delta_k$ for $L=L_k$. So, as in the proof of Theorem~\ref{f:thm:main},
+\[
+ \mathsf P(T,\mu,\mu_{\rm h}^*)\ge\mathsf P(T,\mu,\mu_L)+(\mu_{\rm h}^*-\mu_L)\,g(\Phi_i)-4T\delta_k,\qquad i={\rm e},{\rm h},
+\]
+because $\mathsf P_L\to\mathsf P$ uniformly for $\abs{\mu_{\rm h}-p_0}\le1$. Let $\mu_L<\mu_{\rm h}^*$. By Theorem~\ref{f:thm:main} the slope of $\mathsf P$ is at most $\frac14$ between these points. With $i={\rm h}$ and $g(\Phi_{\rm h})\ge\frac34$ we get $\abs{\mu_L-\mu_{\rm h}^*}\le8T\delta_k$. For $\mu_L>\mu_{\rm h}^*$ the slope is at least $\frac34$, and we take $i={\rm e}$.
+
+\emph{Step 2, from the infinite system to the torus.} Let $\omega$ be an equilibrium state at $\mu_{\rm h}^*$ that is invariant under translations. We regard the box $\{0,\dots,L-1\}^d$ as the torus $\Lambda$, $L=L_k$. Let $\Prob$ be the law of $W\cap\Lambda$ for $\omega$, and let $\Gamma_W$ be the one-particle density matrix of the electrons in $\Lambda$ under the condition that $W$ is the set of the heavy particles in $\Lambda$. This is a state $f$ as in Section~\ref{f:sec:two}. The energy of $f$ and the one of $\omega$ in the box differ by at most $CL^{d-1}$, because of the bonds that connect opposite sides. The entropy of $\omega$ in the box is at least $N$ times its entropy per site, and it is at most $\E\Tr\s(\Gamma_W)+S(\Prob)$, because the quasi-free state has the largest entropy among all states with a given one-particle density matrix. (The entropy of a state relative to the quasi-free one is not negative.) So $\cF^{\mu_{\rm h}^*}(f)$ is at most $N$ times the free energy per site of $\omega$ plus $o(N)$. This holds for all states $\omega$ that are invariant under translations, also for $U=\infty$, and since $\cF^{\mu_{\rm h}^*}(f)\ge-\mathsf P_LN$, none of them has a smaller free energy per site than $-\mathsf P(T,\mu,\mu_{\rm h}^*)$. For the equilibrium state we get $\cF^{\mu_{\rm h}^*}(f)\le-\mathsf P(T,\mu,\mu_{\rm h}^*)N+o(N)$. Since $-\mathsf P_L(\mu_L)\le\varphi$, Step 1 gives
+\[
+ \cF^{\mu_L}(f)\le\varphi N+CT\delta_kN .
+\]
+
+\emph{Step 3, the price of all contours is small.} Let $p_\lambda$ and $f_\lambda$ be as in the last proof, for the state $f$. We use a half of the price for the sum over the leaves:
+\[
+ \sum_\lambda p_\lambda\big(\tfrac12K\,\Pay(\lambda)+T\log p_\lambda\big)\ge-T\log\sum_\lambda e^{-K\Pay(\lambda)/(2T)}\ge-T\log2-T\delta_kN .
+\]
+So Proposition~\ref{f:prop:leaf} and Step 2 give for the mean value
+\[
+ \E\,\Pay\le\frac{CT}K\,\delta_kN=\frac{CT}K\,x_k\,\ell_k^{-d}N .
+\]
+
+\emph{Step 4, two sites.} A block of level $k$ that is not deep at the end has children that have been read, so $\Pay_{3B}\ge1$ by Lemma~\ref{f:lem:contour}(b). There are at most $C\Pay$ such blocks, and by Step 3 they contain in the mean at most the part $\frac{CT}Kx_k$ of the volume. In a deep block $B$ of level $k$ at most $2b\abs B$ sites are occupied, or at most $2b\abs B$ sites are empty. Let $w_x\in\{0,1\}$ be the number of the heavy particles at $x$, and let $r\in\Z^d$. For $x$ and $x+r$ in the same deep block $w_x\ne w_{x+r}$ is possible for at most $4b\abs B$ sites $x\in B$. We take the mean over the $x$ in the box for which $x+r$ lies in the box too. The other ones are a part of at most $C\abs r/L\le C\abs r/\ell_k$ of the box. Since $\omega$ is invariant under translations, this gives
+\[
+ \omega(w_0\ne w_r)\le4b+\frac{C\abs r}{\ell_k}+\frac{CT}K\,x_k .
+\]
+The left side does not depend on $k$. With $k\to\infty$ we get $\omega(w_0\ne w_r)\le4b\le\nu$ for all $r$.
+
+\emph{Step 5, ergodic states.} The free energy per site is an affine function of the state. So the invariant equilibrium states are a face of the set of all invariant states, and they are mixtures of ergodic states that are equilibrium states \cite[Section 4.3]{BratteliRobinson}. (For $U=\infty$ the invariant states with $\omega(w_0n_0)=0$ are a closed face of this set too, because $w_0n_0\ge0$.) Let $\omega$ be one of them, and $g=\omega(w_0)$. The mean of $\omega(w_0w_r)$ over the $r$ in a large box converges to $g^2$. So the mean of $\omega(w_0\ne w_r)=2g-2\omega(w_0w_r)$ converges to $2g(1-g)$, and $2g(1-g)\le4b$. Hence $\min(g,1-g)\le4b\le\nu$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{f:thm:pairs}(b)]
+Let $T\le T_0(\frac\nu2)$. For $0<n<1$ let $\mathsf f_{\rm c}(n)$ be the limit of
+\[
+ -\frac TN\log\sum_{\abs W=[nN]}\Tr e^{-(H(W)-\mu N_{\rm e})/T}\qquad(L\to\infty).
+\]
+The operator of a bond in \eqref{f:eq:H} has the norm one. So we can remove the bonds between large boxes, and the heavy particles can be distributed to the boxes as we like. By the usual argument \cite[Chapter 3]{Ruelle} the limit exists, $\mathsf f_{\rm c}$ is convex, and $\mathsf P(T,\mu,\mu_{\rm h})=\sup_n(\mu_{\rm h}n-\mathsf f_{\rm c}(n))$. At $\mu_{\rm h}^*$ the slope of $\mathsf P$ jumps from at most $\frac\nu2$ to at least $1-\frac\nu2$. So $\mathsf f_{\rm c}(n)=\mu_{\rm h}^*n-\mathsf P(T,\mu,\mu_{\rm h}^*)$ for $\nu\le n\le1-\nu$.
+
+Let $f_L$ be the canonical equilibrium state on the torus with $[n_{\rm h}N]$ heavy particles. It is invariant under the translations of the torus, and
+\[
+ \cF^{\mu_{\rm h}^*}(f_L)=\mathsf f_{\rm c}(n_{\rm h})N-\mu_{\rm h}^*n_{\rm h}N+o(N)=-\mathsf P(T,\mu,\mu_{\rm h}^*)N+o(N) .
+\]
+As in the proof of Theorem~\ref{f:thm:main}, every sequence of sides has a subsequence for which $f_L$ converges to a state $\omega$ of the infinite system, and $\omega$ is an equilibrium state at $\mu_{\rm h}^*$ that is invariant under translations. Then $\langle\delta_{w_x,w_y}\rangle_L\to1-\omega(w_x\ne w_y)\ge1-\frac\nu2$ by (a). This gives the claim for all $L\to\infty$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ArakiMoriya} H. Araki and H. Moriya, Equilibrium statistical mechanics of fermion lattice systems, Rev. Math. Phys. \textbf{15} (2003), 93--198.
+\bibitem{BKU} C. Borgs, R. Koteck\'y and D. Ueltschi, Low temperature phase diagrams for quantum perturbations of classical spin systems, Comm. Math. Phys. \textbf{181} (1996), 409--446.
+\bibitem{BratteliRobinson} O. Bratteli and D. W. Robinson, Operator algebras and quantum statistical mechanics 1, second edition, Springer, 1987.
+\bibitem{Shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer, Some intersection theorems for ordered sets and graphs, J. Combin. Theory Ser. A \textbf{43} (1986), 23--37.
+\bibitem{DFF} N. Datta, R. Fern\'andez and J. Fr\"ohlich, Low-temperature phase diagrams of quantum lattice systems. I. Stability for quantum perturbations of classical systems with finitely-many ground states, J. Statist. Phys. \textbf{84} (1996), 455--534.
+\bibitem{FK} L. M. Falicov and J. C. Kimball, Simple model for semiconductor-metal transitions: SmB$_6$ and transition-metal oxides, Phys. Rev. Lett. \textbf{22} (1969), 997--999.
+\bibitem{FLLS} R. L. Frank, M. Lewin, E. H. Lieb and R. Seiringer, Energy cost to make a hole in the Fermi sea, Phys. Rev. Lett. \textbf{106} (2011), 150402.
+\bibitem{FF} J. K. Freericks and L. M. Falicov, Two-state one-dimensional spinless Fermi gas, Phys. Rev. B \textbf{41} (1990), 2163--2172.
+\bibitem{FGM} J. K. Freericks, C. Gruber and N. Macris, Phase separation and the segregation principle in the infinite-$U$ spinless Falicov--Kimball model, Phys. Rev. B \textbf{60} (1999), 1617--1626.
+\bibitem{FLU2} J. K. Freericks, E. H. Lieb and D. Ueltschi, Phase separation due to quantum mechanical correlations, Phys. Rev. Lett. \textbf{88} (2002), 106401.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{GioevKlich} D. Gioev and I. Klich, Entanglement entropy of fermions in any dimension and the Widom conjecture, Phys. Rev. Lett. \textbf{96} (2006), 100503.
+\bibitem{M} D. Goel, Light doping splits the Hubbard model into hole-poor and hole-rich phases at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25595982.
+\bibitem{R} D. Goel, Light doping splits the Hubbard model into two phases at small positive temperature at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25603588.
+\bibitem{Goldbaum} P. S. Goldbaum, Lower bound for the segregation energy in the Falicov--Kimball model, J. Phys. A \textbf{36} (2003), 2227--2234.
+\bibitem{GU} C. Gruber and D. Ueltschi, The Falicov--Kimball model, in: Encyclopedia of Mathematical Physics, Elsevier, 2006, 283--291.
+\bibitem{HP} F. Hansen and G. K. Pedersen, Jensen's operator inequality, Bull. London Math. Soc. \textbf{35} (2003), 553--564.
+\bibitem{Israel} R. B. Israel, Convexity in the theory of lattice gases, Princeton University Press, 1979.
+\bibitem{KL} T. Kennedy and E. H. Lieb, An itinerant electron model with crystalline or magnetic long range order, Physica A \textbf{138} (1986), 320--358.
+\bibitem{Lemberger} P. Lemberger, Segregation in the Falicov--Kimball model, J. Phys. A \textbf{25} (1992), 715--733.
+\bibitem{PS} S. A. Pirogov and Ya. G. Sinai, Phase diagrams of classical lattice systems, Theoret. and Math. Phys. \textbf{25} (1975), 1185--1192.
+\bibitem{Rockafellar} R. T. Rockafellar, Convex analysis, Princeton University Press, 1970.
+\bibitem{Ruelle} D. Ruelle, Statistical mechanics: rigorous results, Benjamin, New York, 1969.
+\bibitem{Ueltschi} D. Ueltschi, Segregation in the asymmetric Hubbard model, J. Stat. Phys. \textbf{116} (2004), 681--697.
+\bibitem{Zahradnik} M. Zahradn\'ik, An alternate version of Pirogov--Sinai theory, Comm. Math. Phys. \textbf{93} (1984), 559--581.
+\end{thebibliography}
+\end{document}

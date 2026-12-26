@@ -1,0 +1,196 @@
+version: v0.4
+project:
+  name: >-
+    Strong repulsion separates heavy and light particles in the Falicov-Kimball model at low
+    positive temperature, from cited results and an infinite-volume interface
+  description: >-
+    Formalizes the numbered main results of version 1 of "Strong Repulsion Separates Heavy and
+    Light Particles in the Falicov-Kimball Model at Low Positive Temperature" on the spinless
+    Falicov-Kimball model on d-dimensional discrete tori (concrete, with fermionLogZ defined by
+    its one-particle spectral formula) and an abstract infinite-volume state interface for d >= 2.
+    The mixture claim is proved for mu in K at mu_h^*, not for all equilibrium states with given
+    densities in D. The seven compared declarations in RegistryChallenge.lean are: lemma_2_1
+    (Lemma 2.1, for compact K subset (-2d, 2d), mu in K, finite S subset Z^d, D : Z^d -> [0, 1]
+    supported in S, and 0 <= G <= diag(D) on S, fermion surface-energy lower bound proved
+    directly from Mathlib with no assumed inputs); proposition_3_2 (Proposition 3.2, for compact
+    K subset (-2d, 2d), mu in K, small positive b and eta, U >= U_0, and 0 < T <= eta / 8,
+    diagonal coexistence pressure lower bound -P_L(mu_L) >= phi_L - o(1) along a sequence of
+    sides L -> infinity, given MatrixEntropyInput); theorem_1_1 (Theorem 1.1, for compact K
+    subset (-2d, 2d), 0 < nu <= 1/4, mu in K, U >= U_0 including U = infinity, and 0 < T <= T_0,
+    first-order phase transition within nu of p_0(mu) with two equilibrium states, electron-rich
+    and heavy-rich, in the abstract type InfState representing translation-invariant states);
+    corollary_1_2 (Corollary 1.2, segregation: for compact D subset {rho_e > 0, rho_h > 0,
+    rho_e + rho_h < 1}, U >= U_0, 0 < nu <= 1/4, 0 < T <= T_0, and (rho_e, rho_h) in D, the
+    Legendre free energy f is finite and affine on a feasible segment containing (rho_e, rho_h)
+    whose endpoints lie within nu of (rho_e / (1 - rho_h), 0) and (0, 1)); theorem_1_3_a
+    (Theorem 1.3(a), for compact K subset (-2d, 2d), 0 < nu <= 1/4, mu in K, U >= U_0, and
+    0 < T <= T_0, every equilibrium state in InfState at mu_h^* has two-site disagreement
+    probability at most nu, ergodic dichotomy, and mixture decomposition via mixState for some
+    theta in [0, 1], with omega_e electron-rich if theta < 1 and omega_h heavy-rich if
+    theta > 0); theorem_1_3_b (Theorem 1.3(b), for compact K subset (-2d, 2d), 0 < nu <= 1/4,
+    mu in K, U >= U_0, 0 < T <= T_0, and n_h in [nu, 1 - nu], lower bound 1 - nu for the lower
+    limit as L -> infinity of the canonical two-site agreement); and equation_1_3 (Equation
+    (1.3), for mu in (-2d, 2d), U >= U_0, and 0 < n_h < 1, limit 1 as T -> 0+ of the lower limit
+    as |x - y| -> infinity of the liminf in L of the canonical two-site agreement). The
+    finite-volume proof is proved in Lean from MatrixEntropyInput, with zero custom axioms;
+    Lemma 2.1 needs no input. Two structures contain three cited mathematical assertions
+    and a third gives infinite-volume data and hypotheses. These are MatrixEntropyInput (Hansen-Pedersen 2003,
+    operator concavity and trace Jensen inequality for binary entropy), ConvexAnalysisInput
+    (Rockafellar 1970, Theorem 25.6, one-sided inclusion), and InfiniteSystemInput (assumed for
+    every repulsion U and every T > 0 before U_0 and, where present, T_0). The last structure
+    combines Araki-Moriya 2003, Israel 1979, Bratteli-Robinson 1987 Section 4.3 and Ruelle 1969
+    Chapter 3 with six model-specific assumptions from the paper. These give the torus restriction
+    bound, subsequential convergence of two densities and heavy-particle pair expectations with
+    a free-energy-density upper bound, decomposition for a closed convex two-set cover of the
+    ergodic equilibrium densities, and the canonical limit, convexity and Legendre duality.
+    Membership in the two sets is required only for positive-weight components. The canonical
+    statements use the open interval 0 < n < 1, with the supremum over this interval.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.stat-mech]
+  msc2020: ["82B10", "82B20", "82B26", "81V74"]
+sources:
+- title: >-
+    Strong Repulsion Separates Heavy and Light Particles in the Falicov-Kimball Model at Low
+    Positive Temperature
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25604179
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25604179
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026 (version 1: doi:10.5281/zenodo.25604180). Theorem numbers match
+    version 1. The seven compared statements cover Lemma 2.1, Proposition 3.2, Theorem 1.1,
+    Corollary 1.2, Theorem 1.3(a), Theorem 1.3(b), and Equation (1.3); all intermediate lemmas
+    and propositions (Lemmas 2.2, 2.3, 3.1, 3.3, 5.1 and Propositions 4.1, 4.2, 6.1, 7.1) are
+    also proved in the library: 2.3, 4.1, 4.2, and 6.1 from MatrixEntropyInput, 3.3 from
+    ConvexAnalysisInput and InfiniteSystemInput, and the others with no assumed input.
+- title: "Jensen's operator inequality"
+  authors: [Frank Hansen, Gert K. Pedersen]
+  id: "10.1112/S0024609303002200"
+  type: paper
+  location: https://doi.org/10.1112/S0024609303002200
+  relationship: background
+  note: >-
+    Bull. London Math. Soc. 35 (2003), 553-564. Corollary 2.3 and Trace Jensen inequality supply
+    the named hypothesis MatrixEntropyInput.
+- title: "Convex Analysis"
+  authors: [R. Tyrrell Rockafellar]
+  id: "ISBN:978-0-691-01586-6"
+  type: book
+  location: https://press.princeton.edu/books/paperback/9780691015866/convex-analysis
+  relationship: background
+  note: >-
+    Princeton University Press (1970). Theorem 25.6 (one-sided subdifferential inclusion) supplies
+    the named hypothesis ConvexAnalysisInput.
+- title: "Equilibrium statistical mechanics of fermion lattice systems"
+  authors: [Huzihiro Araki, Hajime Moriya]
+  id: "10.1142/S0129055X03001606"
+  type: paper
+  location: https://doi.org/10.1142/S0129055X03001606
+  relationship: background
+  note: >-
+    Rev. Math. Phys. 15 (2003), 93-198 (together with Israel 1979, Bratteli-Robinson 1987
+    Section 4.3, and Ruelle 1969 Chapter 3). Supplies the published thermodynamic-limit theory
+    in InfiniteSystemInput; that structure also bundles short infinite-volume bridge steps argued
+    or sketched in version 1 of the paper (restrict_freeEnergy_le, extract_limit, ergodic_decomp,
+    canonical_tendsto, canonical_convex, canonical_duality).
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Strong repulsion separates heavy and light particles in the Falicov-Kimball model at low
+    positive temperature, from cited results and an infinite-volume interface
+  abstract: >-
+    Machine-checked proofs of the numbered main results of version 1 of the paper on phase
+    separation in the spinless Falicov-Kimball model on Z^d (d >= 2) at large repulsion
+    U >= U_0 (including hard-core U = infinity) and low positive temperature 0 < T <= T_0.
+    The finite-volume argument (surface energy, Shearer's inequality, discrete cube relative
+    isoperimetry, torus gas bounds, regional gluing, adaptive multiscale contours, Peierls leaf
+    counting, and the diagonal coexistence pressure bound) is proved in Lean from
+    MatrixEntropyInput, with Lemma 2.1 proved directly from Mathlib. Theorem 1.1, Corollary 1.2,
+    Theorem 1.3(a)-(b), and Equation (1.3) are proved from MatrixEntropyInput,
+    ConvexAnalysisInput, and the infinite-volume interface InfiniteSystemInput, with zero custom
+    Lean axioms. The last structure includes the six model-specific assumptions detailed below.
+status:
+  scope: >-
+    The seven compared declarations state Lemma 2.1, Proposition 3.2, Theorem 1.1, Corollary 1.2,
+    Theorem 1.3(a), Theorem 1.3(b), and Equation (1.3) of version 1. Lemma 3.3 uses ConvexAnalysisInput and InfiniteSystemInput. The library also proves
+    Lemmas 2.2, 2.3, 3.1, 3.3, and 5.1, Propositions 4.1, 4.2, 6.1, and 7.1, and eq. (3.4).
+    Not formalized in Lean: that every invariant equilibrium state with densities in D is a
+    mixture of two (abstract and after Theorem 1.3; Lean proves the mixture for mu in K at
+    mu_h^*), existence of such a state at given densities in D (after Corollary 1.2), boxes with
+    free boundary conditions, and the finite-U particle-hole symmetry reduction for rho_e + rho_h > 1.
+    CLAIM_MAP.tsv names each claim and its scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The finite-torus fermion log-partition function fermionLogZ is defined via its one-particle
+    spectral formula rather than constructing Fock space and CAR operators. Infinite-volume
+    states are represented by an abstract carrier InfState in InfiniteSystemInput, which is
+    quantified before U_0 and any T_0 and bundles published thermodynamic-limit results together with
+    short infinite-volume bridge steps argued or sketched in version 1 (restrict_freeEnergy_le,
+    extract_limit, ergodic_decomp, canonical_tendsto, canonical_convex, canonical_duality).
+    WHAT_TO_READ.md and CLAIM_MAP.tsv give the full details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: FalicovKimball
+  statements:
+  - source: "Lemma 2.1 (Surface energy): for d >= 2 and compact K subset (-2d, 2d), there exists c_* > 0 depending only on d, K such that for all mu in K, finite S subset Z^d, D : Z^d -> [0, 1] supported in S, and 0 <= G <= diag(D) on S, Tr((h - mu) G) + p_0(mu) sum_x D(x) >= c_* sum_{<x,y>} (D(x) - D(y))^2. No assumed input."
+    lean: FalicovKimball.lemma_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.2 (Diagonal pressure lower bound): for d >= 2, compact K subset (-2d, 2d), and MatrixEntropyInput d, there exist b_*, U_0 > 0 (b_* <= 1/16), and for 0 < b <= b_* there exist s >= 1 and 0 < eta_0 <= b/(4s) such that for 0 < eta <= eta_0, mu in K, U >= U_0, and 0 < T <= eta/8, along a sequence L_n -> infinity with coexistence |mu_{L_n} - p_0(mu)| <= eta and phi_e = phi_h, -P_{L_n}(mu_{L_n}) >= phi_{L_n} - o(1). Hypothesis: MatrixEntropyInput d."
+    lean: FalicovKimball.proposition_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (First-order phase transition): for d >= 2, compact K subset (-2d, 2d), MatrixEntropyInput d, ConvexAnalysisInput, and InfiniteSystemInput family sys for all U and T > 0, there exists U_0 > 0 (uniform in nu), and for 0 < nu <= 1/4 there exists T_0 > 0 such that for mu in K, U >= U_0 (including U = infinity), and 0 < T <= T_0, there is a transition point mu_h^* with |mu_h^* - p_0(mu)| <= nu where P is nondifferentiable, supporting slopes are <= nu below and >= 1 - nu above, and at mu_h^* two equilibrium states in InfState have heavy/electron densities near (0, n(mu)) and (1, 0). Hypotheses: MatrixEntropyInput d, ConvexAnalysisInput, InfiniteSystemInput."
+    lean: FalicovKimball.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (Segregation): for d >= 2, compact D subset {rho_e > 0, rho_h > 0, rho_e + rho_h < 1}, MatrixEntropyInput d, ConvexAnalysisInput, and InfiniteSystemInput family sys for all U and T > 0, there exists U_0 > 0 (uniform in nu), and for 0 < nu <= 1/4 there exists T_0 > 0 such that for U >= U_0, 0 < T <= T_0, and (rho_e, rho_h) in D, the Legendre free energy f is finite and affine on a feasible segment in [0, 1]^2 containing (rho_e, rho_h) with endpoints within Euclidean distance nu of (rho_e / (1 - rho_h), 0) and (0, 1). Hypotheses: MatrixEntropyInput d, ConvexAnalysisInput, InfiniteSystemInput."
+    lean: FalicovKimball.corollary_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3(a) (Invariant equilibrium states, ergodic dichotomy, and mixture): for d >= 2, compact K subset (-2d, 2d), MatrixEntropyInput d, ConvexAnalysisInput, and InfiniteSystemInput family sys for all U and T > 0, there exists U_0 > 0 (uniform in nu), and for 0 < nu <= 1/4 there exists T_0 > 0 such that for mu in K, U >= U_0, and 0 < T <= T_0, at a transition point mu_h^* satisfying IsTransitionPoint, every equilibrium state omega in InfState has two-site disagreement probability <= nu, every ergodic equilibrium state has heavyDensity <= nu or >= 1 - nu, and every equilibrium state decomposes via mixState as omega = mixState theta omega_e omega_h with theta in [0, 1] and electron-rich omega_e (if theta < 1) and heavy-rich omega_h (if theta > 0). Hypotheses: MatrixEntropyInput d, ConvexAnalysisInput, InfiniteSystemInput."
+    lean: FalicovKimball.theorem_1_3_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3(b) (Canonical two-site agreement): for d >= 2, compact K subset (-2d, 2d), MatrixEntropyInput d, ConvexAnalysisInput, and InfiniteSystemInput family sys for all U and T > 0, there exists U_0 > 0 (uniform in nu), and for 0 < nu <= 1/4 there exists T_0 > 0 such that for mu in K, U >= U_0, 0 < T <= T_0, n_h in [nu, 1 - nu], and all x, y in Z^d, liminf_{L -> infinity} canonicalAgreement >= 1 - nu. Hypotheses: MatrixEntropyInput d, ConvexAnalysisInput, InfiniteSystemInput."
+    lean: FalicovKimball.theorem_1_3_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Equation (1.3) (Low-temperature two-site segregation limit): for d >= 2, mu in (-2d, 2d), MatrixEntropyInput d, ConvexAnalysisInput, and InfiniteSystemInput family sys for all U and T > 0, there exists U_0 > 0 such that for U >= U_0 and 0 < n_h < 1, lim_{T -> 0+} liminf_{R -> infinity} inf_{|x - y| >= R} liminf_{L -> infinity} canonicalAgreement = 1. Hypotheses: MatrixEntropyInput d, ConvexAnalysisInput, InfiniteSystemInput."
+    lean: FalicovKimball.equation_1_3
+    module: RegistryChallenge
+    status: proved

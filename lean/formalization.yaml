@@ -33,15 +33,18 @@ project:
     (1.3), for mu in (-2d, 2d), U >= U_0, and 0 < n_h < 1, limit 1 as T -> 0+ of the lower limit
     as |x - y| -> infinity of the liminf in L of the canonical two-site agreement). The
     finite-volume proof is proved in Lean from MatrixEntropyInput, with zero custom axioms;
-    Lemma 2.1 needs no input. Two published theorems and one infinite-volume bridge interface are
-    passed explicitly as named structure hypotheses: MatrixEntropyInput (Hansen-Pedersen 2003,
+    Lemma 2.1 needs no input. Two structures contain three cited mathematical assertions
+    and a third gives infinite-volume data and hypotheses. These are MatrixEntropyInput (Hansen-Pedersen 2003,
     operator concavity and trace Jensen inequality for binary entropy), ConvexAnalysisInput
     (Rockafellar 1970, Theorem 25.6, one-sided inclusion), and InfiniteSystemInput (assumed for
-    all U and T > 0 before U_0 and T_0, combining Araki-Moriya 2003, Israel 1979,
-    Bratteli-Robinson 1987 Section 4.3, and Ruelle 1969 Chapter 3 with short infinite-volume
-    bridge steps argued or sketched in version 1 of the paper: torus restriction free-energy
-    bound, subsequential limit extraction, two-part ergodic decomposition, and the three
-    canonical limit/convexity/duality fields).
+    every repulsion U and every T > 0 before U_0 and, where present, T_0). The last structure
+    combines Araki-Moriya 2003, Israel 1979, Bratteli-Robinson 1987 Section 4.3 and Ruelle 1969
+    Chapter 3 with six model-specific assumptions from the paper. These give the torus restriction
+    bound, subsequential convergence of two densities and heavy-particle pair expectations with
+    a free-energy-density upper bound, decomposition for a closed convex two-set cover of the
+    ergodic equilibrium densities, and the canonical limit, convexity and Legendre duality.
+    Membership in the two sets is required only for positive-weight components. The canonical
+    statements use the open interval 0 < n < 1, with the supremum over this interval.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -128,16 +131,16 @@ summary:
     MatrixEntropyInput, with Lemma 2.1 proved directly from Mathlib. Theorem 1.1, Corollary 1.2,
     Theorem 1.3(a)-(b), and Equation (1.3) are proved from MatrixEntropyInput,
     ConvexAnalysisInput, and the infinite-volume interface InfiniteSystemInput, with zero custom
-    Lean axioms.
+    Lean axioms. The last structure includes the six model-specific assumptions detailed below.
 status:
   scope: >-
     The seven compared declarations state Lemma 2.1, Proposition 3.2, Theorem 1.1, Corollary 1.2,
-    Theorem 1.3(a), Theorem 1.3(b), and Equation (1.3) of version 1. The library also proves
+    Theorem 1.3(a), Theorem 1.3(b), and Equation (1.3) of version 1. Lemma 3.3 uses ConvexAnalysisInput and InfiniteSystemInput. The library also proves
     Lemmas 2.2, 2.3, 3.1, 3.3, and 5.1, Propositions 4.1, 4.2, 6.1, and 7.1, and eq. (3.4).
     Not formalized in Lean: that every invariant equilibrium state with densities in D is a
     mixture of two (abstract and after Theorem 1.3; Lean proves the mixture for mu in K at
     mu_h^*), existence of such a state at given densities in D (after Corollary 1.2), boxes with
-    free boundary conditions, and the particle-hole symmetry reduction for rho_e + rho_h > 1.
+    free boundary conditions, and the finite-U particle-hole symmetry reduction for rho_e + rho_h > 1.
     CLAIM_MAP.tsv names each claim and its scope.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -152,7 +155,7 @@ fidelity:
     The finite-torus fermion log-partition function fermionLogZ is defined via its one-particle
     spectral formula rather than constructing Fock space and CAR operators. Infinite-volume
     states are represented by an abstract carrier InfState in InfiniteSystemInput, which is
-    quantified before U_0 and T_0 and bundles published thermodynamic-limit results together with
+    quantified before U_0 and any T_0 and bundles published thermodynamic-limit results together with
     short infinite-volume bridge steps argued or sketched in version 1 (restrict_freeEnergy_le,
     extract_limit, ergodic_decomp, canonical_tendsto, canonical_convex, canonical_duality).
     WHAT_TO_READ.md and CLAIM_MAP.tsv give the full details.
